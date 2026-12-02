@@ -18,12 +18,15 @@ default: &default
   # For details on connection pooling, see Rails configuration guide
   # https://guides.rubyonrails.org/configuring.html#database-pooling
   max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+local: &local
+  <<: *default
   host: db # compose.ymlで定義したサービス名
-  username: <%= ENV.fetch("POSTGRES_USER") %> # 環境変数から接続ユーザー名を取得
-  password: <%= ENV.fetch("POSTGRES_PASSWORD") %> # 環境変数から接続パスワードを取得
+  username: <%= ENV["POSTGRES_USER"] %> # 環境変数から接続ユーザー名を取得
+  password: <%= ENV["POSTGRES_PASSWORD"] %> # 環境変数から接続パスワードを取得
 
 development:
-  <<: *default
+  <<: *local
   database: myapp_development
 
   # The specified database role being used to connect to PostgreSQL.
@@ -57,7 +60,7 @@ development:
 # re-generated from your development database when you run "rake".
 # Do not set this db to the same as development or production.
 test:
-  <<: *default
+  <<: *local
   database: myapp_test
 
 # As with config/credentials.yml, you never want to store sensitive information,
