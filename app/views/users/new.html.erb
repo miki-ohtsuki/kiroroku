@@ -1,0 +1,39 @@
+<h1>会員新規登録</h1>
+
+<%# 会員新規登録フォーム %>
+<%= form_with model: @user, local: true do |f| %>
+
+  <%# 名前 %>
+  <div>
+    <%= f.label :name, "名前" %>
+    <%= f.text_field :name, class: "border border-gray-300 rounded-md p-2" %>
+  </div>
+
+  <%# メールアドレス %>
+  <div>
+    <%= f.label :email, "メールアドレス" %>
+    <%= f.email_field :email, class: "border border-gray-300 rounded-md p-2" %>
+  </div>
+
+  <%# パスワード %>
+  <div>
+    <%= f.label :password, "パスワード（15文字以上）" %>
+    <%= f.password_field :password, class: "border border-gray-300 rounded-md p-2" %>
+  </div>
+
+  <%# パスワード確認 %>
+  <div>
+    <%= f.label :password_confirmation, "パスワード確認" %>
+    <%= f.password_field :password_confirmation, class: "border border-gray-300 rounded-md p-2" %>
+  </div>
+
+  <%# 登録ボタン %>
+  <%= f.submit "新規登録", class: "bg-blue-500 text-white rounded-md px-4 py-2 cursor-pointer" %>
+
+<% end %>
+
+<%# ログインへの導線（ログイン機能実装時にリンク化する） %>
+<div>
+  <p>すでにアカウントをお持ちの方</p>
+  <p>ログイン</p>
+</div>
