@@ -19,15 +19,29 @@
   </div>
 
   <%# パスワード %>
-  <div>
+  <div data-controller="password-visibility">
     <%= f.label :password, "パスワード（15文字以上）" %>
-    <%= f.password_field :password, class: "border border-gray-300 rounded-md p-2" %>
+
+    <div class="relative inline-block">
+      <%= f.password_field :password,
+        class: "border border-gray-300 rounded-md p-2 pr-10",
+        data: { password_visibility_target: "input" } %>
+
+      <%= render "shared/password_toggle" %>
+    </div>
   </div>
 
   <%# パスワード確認 %>
-  <div>
+  <div data-controller="password-visibility">
     <%= f.label :password_confirmation, "パスワード確認" %>
-    <%= f.password_field :password_confirmation, class: "border border-gray-300 rounded-md p-2" %>
+
+    <div class="relative inline-block">
+      <%= f.password_field :password_confirmation,
+        class: "border border-gray-300 rounded-md p-2 pr-10",
+        data: { password_visibility_target: "input" } %>
+
+      <%= render "shared/password_toggle" %>
+    </div>
   </div>
 
   <%# 登録ボタン %>
