@@ -1,0 +1,22 @@
+class User < ApplicationRecord
+  # Sorceryによるユーザー認証機能を有効化
+  authenticates_with_sorcery!
+
+  # 名前の必須入力
+  validates :name, presence: true
+
+  # メールアドレスの必須入力・重複登録防止
+  validates :email, presence: true, uniqueness: true
+
+  # パスワードの必須入力・最低15文字・確認欄との一致
+  # 新規登録時またはパスワード変更時のみ検証する
+  validates :password, presence: true,
+                       length: { minimum: 15 },
+                       confirmation: true,
+                       if: -> { new_record? || changes[:crypted_password] }
+
+  # パスワード確認欄の必須入力
+  # 新規登録時またはパスワード変更時のみ検証する
+  validates :password_confirmation, presence: true,
+                                    if: -> { new_record? || changes[:crypted_password] }
+end
