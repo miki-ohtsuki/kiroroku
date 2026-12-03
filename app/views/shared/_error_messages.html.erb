@@ -1,0 +1,12 @@
+<%# バリデーションエラーの表示 %>
+<% if object.errors.any? %>
+  <div class="bg-red-100 text-red-800 p-3 rounded-md">
+    <p>入力内容を確認してください</p>
+
+    <ul class="list-disc pl-5">
+      <% object.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

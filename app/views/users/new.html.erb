@@ -3,6 +3,9 @@
 <%# 会員新規登録フォーム %>
 <%= form_with model: @user, local: true do |f| %>
 
+  <%# バリデーションエラーの表示 %>
+  <%= render "shared/error_messages", object: @user %>
+
   <%# 名前 %>
   <div>
     <%= f.label :name, "名前" %>
