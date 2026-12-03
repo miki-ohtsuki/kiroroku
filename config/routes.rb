@@ -13,5 +13,5 @@ Rails.application.routes.draw do
   root "static_pages#top"
 
   # 会員新規登録
-  resources :users, only: [:new, :create]
+  resources :users, only: [ :new, :create ]
 end

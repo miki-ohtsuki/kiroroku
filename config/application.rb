@@ -22,7 +22,6 @@ module Myapp
   class Application < Rails::Application
     # デフォルト言語を日本語に設定
     config.i18n.default_locale = :ja
-    
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 8.1
 
