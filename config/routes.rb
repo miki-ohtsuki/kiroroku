@@ -14,4 +14,7 @@ Rails.application.routes.draw do
 
   # 会員新規登録
   resources :users, only: [ :new, :create ]
+  # ログイン
+  get "login", to: "user_sessions#new"
+  post "login", to: "user_sessions#create"
 end
