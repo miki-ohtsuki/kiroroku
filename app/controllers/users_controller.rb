@@ -9,9 +9,8 @@ class UsersController < ApplicationController
     @user = User.new(user_params)
 
     if @user.save
-      # 登録成功時の処理
-      # ログイン機能実装時にroot_pathをlogin_pathへ変更する
-      redirect_to root_path, notice: "新規登録が完了しました。ログインしてください。"
+      # 登録成功時はログイン画面へ遷移
+      redirect_to login_path, notice: "新規登録が完了しました。ログインしてください。"
     else
       # 登録失敗時は新規登録画面を再表示
       render :new, status: :unprocessable_entity
