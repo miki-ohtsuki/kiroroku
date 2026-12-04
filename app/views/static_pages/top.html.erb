@@ -5,11 +5,15 @@
     </a>
 
     <div class="flex items-center gap-6">
-      <a href="#about">岐路録とは</a>
-      <a href="#how-to-use">使い方</a>
-      <a href="#samples">岐路録カードサンプル</a>
-      <%= link_to "ログイン", login_path %>
-      <%= link_to "新規登録", new_user_path %>
+      <% if logged_in? %>
+        <%= button_to "ログアウト", logout_path, method: :delete %>
+      <% else %>
+        <a href="#about">岐路録とは</a>
+        <a href="#how-to-use">使い方</a>
+        <a href="#samples">岐路録カードサンプル</a>
+        <%= link_to "ログイン", login_path %>
+        <%= link_to "新規登録", new_user_path %>
+      <% end %>
     </div>
   </nav>
 </header>
