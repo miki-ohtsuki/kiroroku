@@ -1,0 +1,17 @@
+<header class="border-b px-8 py-4">
+  <nav class="flex items-center justify-between">
+    <%= link_to "岐路録", root_path, class: "text-2xl font-bold" %>
+
+    <div class="flex items-center gap-6">
+      <% if logged_in? %>
+        <%= button_to "ログアウト", logout_path, method: :delete %>
+      <% else %>
+        <%= link_to "岐路録とは", root_path(anchor: "about") %>
+        <%= link_to "使い方", root_path(anchor: "how-to-use") %>
+        <%= link_to "岐路録カードサンプル", root_path(anchor: "samples") %>
+        <%= link_to "ログイン", login_path %>
+        <%= link_to "新規登録", new_user_path %>
+      <% end %>
+    </div>
+  </nav>
+</header>

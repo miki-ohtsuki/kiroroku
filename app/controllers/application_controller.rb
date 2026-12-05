@@ -4,4 +4,11 @@ class ApplicationController < ActionController::Base
 
   # Changes to the importmap will invalidate the etag for HTML responses
   stale_when_importmap_changes
+
+  private
+
+  # 未ログインユーザーのアクセス時の処理
+  def not_authenticated
+    redirect_to login_path, alert: "ログインしてください。", status: :see_other
+  end
 end
