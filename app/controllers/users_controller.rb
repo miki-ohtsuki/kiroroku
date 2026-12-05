@@ -30,7 +30,7 @@ class UsersController < ApplicationController
 
   # 会員情報の更新処理
   def update
-    @user = current_user
+    @user = User.find(current_user.id)
 
     if @user.update(user_update_params)
       # 更新成功時

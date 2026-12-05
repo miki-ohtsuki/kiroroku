@@ -7,15 +7,21 @@
   <div class="bg-white border border-gray-200 rounded-lg p-6">
     <h2 class="text-lg font-bold mb-6">プロフィール情報</h2>
 
+    <%# プロフィール画像（本リリースで変更機能を実装予定） %>
+    <div class="flex items-center gap-6 mb-6">
+      <div class="w-24 h-24 rounded-full bg-gray-200 flex items-center justify-center">
+        <span class="text-sm text-gray-500">プロフィール画像</span>
+      </div>
+
+      <div>
+        <p class="font-medium">プロフィール画像</p>
+        <p class="text-sm text-gray-400">画像変更機能は準備中です。</p>
+      </div>
+    </div>
+
     <%= form_with model: @user, url: profile_path, method: :patch do |f| %>
 
-      <% if @user.errors.any? %>
-        <div class="bg-red-50 text-red-600 rounded-lg p-4 mb-6">
-          <% @user.errors.full_messages.each do |message| %>
-            <p><%= message %></p>
-          <% end %>
-        </div>
-      <% end %>
+      <%= render "shared/error_messages", object: @user %>
 
       <div class="mb-6">
         <%= f.label :name, "名前", class: "block font-medium mb-2" %>
@@ -31,5 +37,13 @@
       </div>
 
     <% end %>
+  </div>
+
+  <%# パスワード変更（本リリースで実装予定） %>
+  <div class="bg-white border border-gray-200 rounded-lg p-6 mt-6">
+    <h2 class="text-lg font-bold mb-4">パスワードの変更</h2>
+    <p class="text-sm text-gray-400">
+      パスワード変更機能は準備中です。
+    </p>
   </div>
 </div>
