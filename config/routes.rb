@@ -14,6 +14,9 @@ Rails.application.routes.draw do
 
   # 会員新規登録
   resources :users, only: [ :new, :create ]
+  # 会員情報設定・編集
+  get "profile/edit", to: "users#edit", as: :edit_profile
+  patch "profile", to: "users#update", as: :profile
   # ログイン
   get "login", to: "user_sessions#new"
   post "login", to: "user_sessions#create"

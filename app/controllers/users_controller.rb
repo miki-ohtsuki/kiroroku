@@ -1,4 +1,7 @@
 class UsersController < ApplicationController
+  # 会員情報の編集・更新はログイン必須
+  before_action :require_login, only: [ :edit, :update ]
+
   # 会員新規登録画面の表示
   def new
     @user = User.new
@@ -17,11 +20,35 @@ class UsersController < ApplicationController
     end
   end
 
+  # 会員情報設定画面の表示
+  def edit
+    @user = current_user
+  end
+
+  # 会員情報の更新処理
+  def update
+    @user = current_user
+
+    if @user.update(user_update_params)
+      # 更新成功時
+      redirect_to root_path, notice: "会員情報を更新しました。", status: :see_other
+    else
+      # 更新失敗時は会員情報設定画面を再表示
+      flash.now[:alert] = "会員情報の更新に失敗しました。"
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
   private
 
   # ストロングパラメータ
   # 登録時に受け取るパラメータを制限
   def user_params
     params.require(:user).permit(:name, :email, :password, :password_confirmation)
+  end
+
+  # 会員情報更新時に受け取るパラメータを制限
+  def user_update_params
+    params.require(:user).permit(:name)
   end
 end
