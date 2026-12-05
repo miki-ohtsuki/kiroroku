@@ -2,6 +2,9 @@ class User < ApplicationRecord
   # Sorceryによるユーザー認証機能を有効化
   authenticates_with_sorcery!
 
+  # 1人のユーザーは1つの岐路録を持つ
+  has_one :kiroroku
+
   # 名前の必須入力
   validates :name, presence: true
 
