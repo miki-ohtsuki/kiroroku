@@ -31,7 +31,7 @@
       <%# 共通フラッシュメッセージ %>
       <%= render "shared/flash_message" %>
 
-      <%= yield %>
+      <%= content_for?(:content) ? yield(:content) : yield %>
     </main>
 
     <%# 共通フッター %>

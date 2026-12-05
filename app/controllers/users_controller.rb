@@ -1,4 +1,7 @@
 class UsersController < ApplicationController
+  # マイページ系専用レイアウトの適用
+  layout "mypage", only: [ :edit, :update ]
+
   # 会員情報の編集・更新はログイン必須
   before_action :require_login, only: [ :edit, :update ]
 
