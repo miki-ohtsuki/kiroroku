@@ -17,6 +17,8 @@ Rails.application.routes.draw do
   # 会員情報設定・編集
   get "profile/edit", to: "users#edit", as: :edit_profile
   patch "profile", to: "users#update", as: :profile
+  # マイページ（岐路カード一覧）
+  get "mypage", to: "mypages#show", as: :mypage
   # ログイン
   get "login", to: "user_sessions#new"
   post "login", to: "user_sessions#create"

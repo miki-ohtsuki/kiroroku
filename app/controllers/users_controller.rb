@@ -40,7 +40,7 @@ class UsersController < ApplicationController
 
     if @user.update(user_update_params)
       # 更新成功時
-      redirect_to root_path, notice: "会員情報を更新しました。", status: :see_other
+      redirect_to mypage_path, notice: "会員情報を更新しました。", status: :see_other
     else
       # 更新失敗時は会員情報設定画面を再表示
       flash.now[:alert] = "会員情報の更新に失敗しました。"
