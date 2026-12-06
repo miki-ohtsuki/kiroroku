@@ -2,6 +2,9 @@ class Kiroroku < ApplicationRecord
   # 1つの岐路録は1人のユーザーに所属する
   belongs_to :user
 
+  # 1つの岐路録は複数の岐路カードを持つ
+  has_many :crossroads, dependent: :destroy
+
   # 共有URL用のトークンを自動生成する
   has_secure_token :share_token
 
