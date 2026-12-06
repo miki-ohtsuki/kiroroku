@@ -1,0 +1,37 @@
+<div class="px-8 py-8">
+  <%# 岐路録の基本情報 %>
+  <div class="mb-8">
+    <% if @kiroroku&.title.present? %>
+      <h1 class="text-3xl font-bold">
+        <%= @kiroroku.title %>
+      </h1>
+    <% else %>
+      <h1 class="text-3xl font-bold text-gray-400">
+        人生の岐路録
+      </h1>
+    <% end %>
+
+    <% if @kiroroku&.description.present? %>
+      <p class="mt-4 whitespace-pre-wrap"><%= @kiroroku.description %></p>
+    <% else %>
+      <p class="mt-4 text-gray-400">
+        あなたの岐路録について、簡単な紹介文を書いてみましょう。
+      </p>
+    <% end %>
+  </div>
+
+  <%# 岐路カード登録ボタン（準備中） %>
+  <div class="flex justify-end mb-6">
+    <button type="button" disabled
+      class="px-4 py-2 rounded-lg bg-gray-200 text-gray-400 cursor-not-allowed">
+      ＋ 岐路カードを登録
+    </button>
+  </div>
+
+  <%# 岐路カード一覧 %>
+  <div class="border-2 border-dashed border-gray-300 rounded-lg py-24 text-center">
+    <p class="text-gray-400">
+      まだ岐路カードがありません
+    </p>
+  </div>
+</div>
