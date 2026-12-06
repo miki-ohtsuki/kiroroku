@@ -13,14 +13,20 @@ class UsersController < ApplicationController
   # 会員新規登録処理
   def create
     @user = User.new(user_params)
+    @user.save!
 
-    if @user.save
-      # 登録成功時はログイン画面へ遷移
-      redirect_to login_path, notice: "新規登録が完了しました。ログインしてください。"
-    else
-      # 登録失敗時は新規登録画面を再表示
-      render :new, status: :unprocessable_entity
+    # 登録成功時はログイン画面へ遷移
+    redirect_to login_path, notice: "新規登録が完了しました。ログインしてください。"
+  rescue ActiveRecord::RecordInvalid => e
+    if e.record.is_a?(Kiroroku)
+      # 岐路録の生成失敗時はエラーを追加する
+      @user.errors.add(:base, "岐路録の生成に失敗しました。もう一度お試しください。")
+    elsif e.record != @user
+      raise
     end
+
+    # 登録失敗時は新規登録画面を再表示
+    render :new, status: :unprocessable_entity
   end
 
   # 会員情報設定画面の表示
