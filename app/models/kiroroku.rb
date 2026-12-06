@@ -1,0 +1,16 @@
+class Kiroroku < ApplicationRecord
+  # 1つの岐路録は1人のユーザーに所属する
+  belongs_to :user
+
+  # 共有URL用のトークンを自動生成する
+  has_secure_token :share_token
+
+  # 岐路録の公開状態を管理する
+  enum :publication_status, { unpublished: 0, published: 1 }
+
+  # 同じユーザーによる岐路録の重複作成を防ぐ
+  validates :user_id, uniqueness: true
+
+  # 共有トークンの必須入力・重複防止
+  validates :share_token, presence: true, uniqueness: true
+end
