@@ -27,9 +27,51 @@
   </div>
 
   <%# 岐路カード一覧 %>
-  <div class="border-2 border-dashed border-gray-300 rounded-lg py-24 text-center">
-    <p class="text-gray-400">
-      まだ岐路カードがありません
-    </p>
-  </div>
+  <% if @crossroads.any? %>
+    <div class="space-y-6 border-l-2 border-gray-400 ml-3 pl-8">
+      <% @crossroads.each do |crossroad| %>
+        <div class="relative flex items-center gap-6 border border-gray-300 rounded-lg p-6">
+        <%# タイムラインの丸 %>
+        <div class="absolute -left-10 top-6 w-4 h-4 rounded-full border-2 border-red-400 bg-white"></div>
+          <%# 岐路カードの内容 %>
+          <div class="flex-1 min-w-0">
+            <h2 class="text-lg font-bold">
+              <%= crossroad.year %>年（<%= crossroad.age %>歳）
+            </h2>
+
+            <div class="flex items-center gap-6 mt-6">
+              <div class="flex-1 rounded-full bg-gray-100 px-6 py-4 text-center break-words min-w-0">
+                <%= crossroad.choice_a %>
+              </div>
+
+              <span class="text-xl">or</span>
+
+              <div class="flex-1 rounded-full bg-gray-100 px-6 py-4 text-center break-words min-w-0">
+                <%= crossroad.choice_b %>
+              </div>
+            </div>
+          </div>
+
+          <%# 詳細・編集ボタン（準備中） %>
+          <div class="flex flex-col gap-4 border-l border-gray-300 pl-6 shrink-0">
+            <button type="button" disabled
+              class="w-36 px-4 py-3 border border-gray-300 rounded-lg bg-white text-gray-700 cursor-not-allowed">
+              詳細を見る ＞
+            </button>
+
+            <button type="button" disabled
+              class="w-36 px-4 py-3 rounded-lg bg-orange-500 text-white cursor-not-allowed">
+              編集する
+            </button>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="border-2 border-dashed border-gray-300 rounded-lg py-24 text-center">
+      <p class="text-gray-400">
+        まだ岐路カードがありません
+      </p>
+    </div>
+  <% end %>
 </div>
