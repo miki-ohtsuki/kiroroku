@@ -2,9 +2,18 @@ ja:
   activerecord:
     models:
       user: ユーザー
+      crossroad: 岐路カード
     attributes:
       user:
         name: 名前
         email: メールアドレス
         password: パスワード
         password_confirmation: パスワード確認
+      crossroad:
+        year: 年（西暦）
+        age: 年齢
+        choice_a: 選択肢A
+        choice_b: 選択肢B
+        selected_choice: 実際に選んだ道
+        detail: 選んだ理由・当時の状況・思い
+        publication_status: 公開状態
