@@ -20,12 +20,10 @@
     <% end %>
   </div>
 
-  <%# 岐路カード登録ボタン（準備中） %>
+  <%# 岐路カード登録ボタン %>
   <div class="flex justify-end mb-6">
-    <button type="button" disabled
-      class="px-4 py-2 rounded-lg bg-gray-200 text-gray-400 cursor-not-allowed">
-      ＋ 岐路カードを登録
-    </button>
+    <%= link_to "＋ 岐路カードを登録", new_crossroad_path,
+      class: "px-4 py-2 rounded-lg bg-orange-500 text-white hover:bg-orange-600" %>
   </div>
 
   <%# 岐路カード一覧 %>
