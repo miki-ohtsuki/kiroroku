@@ -1,0 +1,28 @@
+<div class="flex items-center gap-6 mt-6">
+  <% %i[a b].each do |choice| %>
+    <div class="relative flex-1 rounded-full bg-gray-100 px-6 py-4 text-center break-words min-w-0">
+      <%= choice == :a ? crossroad.choice_a : crossroad.choice_b %>
+
+      <% if crossroad.selected_choice == choice.to_s %>
+        <svg
+          class="absolute inset-0 w-full h-full pointer-events-none overflow-visible"
+          viewBox="8 34 344 74"
+          preserveAspectRatio="none"
+          aria-hidden="true">
+          <path
+            d="M242 111 C180 121 87 128 51 103 C11 76 92 34 164 27 C237 17 315 26 321 57 C329 88 246 113 187 130"
+            fill="none"
+            stroke="#ff321c"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            vector-effect="non-scaling-stroke" />
+        </svg>
+      <% end %>
+    </div>
+
+    <% if choice == :a %>
+      <span class="text-xl">or</span>
+    <% end %>
+  <% end %>
+</div>

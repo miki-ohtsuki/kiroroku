@@ -39,17 +39,7 @@
               <%= crossroad.year %>年（<%= crossroad.age %>歳）
             </h2>
 
-            <div class="flex items-center gap-6 mt-6">
-              <div class="flex-1 rounded-full bg-gray-100 px-6 py-4 text-center break-words min-w-0">
-                <%= crossroad.choice_a %>
-              </div>
-
-              <span class="text-xl">or</span>
-
-              <div class="flex-1 rounded-full bg-gray-100 px-6 py-4 text-center break-words min-w-0">
-                <%= crossroad.choice_b %>
-              </div>
-            </div>
+            <%= render "crossroads/choices", crossroad: crossroad %>
           </div>
 
           <%# 詳細・編集ボタン（準備中） %>
