@@ -20,7 +20,7 @@ Rails.application.routes.draw do
   # マイページ（岐路カード一覧）
   get "mypage", to: "mypages#show", as: :mypage
   # 岐路カード新規作成
-  resources :crossroads, only: [ :new, :create ]
+  resources :crossroads, only: [ :new, :create, :edit, :update ]
   # ログイン
   get "login", to: "user_sessions#new"
   post "login", to: "user_sessions#create"
