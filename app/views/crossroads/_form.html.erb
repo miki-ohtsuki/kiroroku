@@ -17,7 +17,7 @@
   <%# 西暦 %>
   <div class="flex items-center gap-4">
     <%= f.label :year, "年（西暦）", class: "w-24" %>
-    <%= f.number_field :year, min: 1, required: true,
+    <%= f.number_field :year, min: 1800, max: Date.current.year, step: 1, required: true,
       class: "w-32 border border-gray-400 rounded-lg px-3 py-2" %>
     <span>年</span>
   </div>
@@ -25,7 +25,7 @@
   <%# 年齢 %>
   <div class="flex items-center gap-4">
     <%= f.label :age, "年齢", class: "w-24" %>
-    <%= f.number_field :age, min: 0, required: true,
+    <%= f.number_field :age, min: 1, max: 150, step: 1, required: true,
       class: "w-32 border border-gray-400 rounded-lg px-3 py-2" %>
     <span>歳</span>
   </div>
