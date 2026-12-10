@@ -19,8 +19,8 @@ Rails.application.routes.draw do
   patch "profile", to: "users#update", as: :profile
   # マイページ（岐路カード一覧）
   get "mypage", to: "mypages#show", as: :mypage
-  # 岐路カード新規作成
-  resources :crossroads, only: [ :new, :create, :edit, :update ]
+  # 岐路カード新規作成・編集・削除
+  resources :crossroads, only: [ :new, :create, :edit, :update, :destroy ]
   # ログイン
   get "login", to: "user_sessions#new"
   post "login", to: "user_sessions#create"
