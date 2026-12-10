@@ -4,4 +4,12 @@
   </h1>
 
   <%= render "form", crossroad: @crossroad %>
+
+  <%# 削除ボタン %>
+  <div class="flex justify-end max-w-lg mt-4">
+    <%= button_to "削除する", crossroad_path(@crossroad),
+      method: :delete,
+      form: { data: { turbo_confirm: "この岐路カードを削除しますか？削除したカードは元に戻せません。" } },
+      class: "px-6 py-2 border border-red-600 text-red-600 rounded-lg hover:bg-red-50 cursor-pointer" %>
+  </div>
 </div>
