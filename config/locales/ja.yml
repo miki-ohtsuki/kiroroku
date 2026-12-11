@@ -3,6 +3,7 @@ ja:
     models:
       user: ユーザー
       crossroad: 岐路カード
+      kiroroku: 岐路録
     attributes:
       user:
         name: 名前
@@ -16,4 +17,8 @@ ja:
         choice_b: 選択肢B
         selected_choice: 実際に選んだ道
         detail: 選んだ理由・当時の状況・思い
+        publication_status: 公開状態
+      kiroroku:
+        title: タイトル
+        description: 説明文
         publication_status: 公開状態

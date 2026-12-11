@@ -16,4 +16,8 @@ class Kiroroku < ApplicationRecord
 
   # 共有トークンの必須入力・重複防止
   validates :share_token, presence: true, uniqueness: true
+
+  # タイトル・説明文の文字数制限
+  validates :title, length: { maximum: 30 }, allow_nil: true
+  validates :description, length: { maximum: 100 }, allow_nil: true
 end
