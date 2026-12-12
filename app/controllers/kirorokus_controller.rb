@@ -19,6 +19,6 @@ class KirorokusController < ApplicationController
   private
 
   def kiroroku_params
-    params.require(:kiroroku).permit(:title, :description)
+    params.require(:kiroroku).permit(:title, :description, :publication_status)
   end
 end
