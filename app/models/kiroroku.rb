@@ -9,7 +9,7 @@ class Kiroroku < ApplicationRecord
   has_secure_token :share_token
 
   # 岐路録の公開状態を管理する
-  enum :publication_status, { unpublished: 0, published: 1 }
+  enum :publication_status, { unpublished: 0, published: 1 }, validate: true
 
   # 同じユーザーによる岐路録の重複作成を防ぐ
   validates :user_id, uniqueness: true

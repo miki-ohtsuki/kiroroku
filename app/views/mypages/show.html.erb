@@ -1,15 +1,28 @@
 <div class="px-8 py-8">
   <%# 岐路録の基本情報 %>
   <div class="mb-8">
-    <% if @kiroroku&.title.present? %>
-      <h1 class="text-3xl font-bold">
-        <%= @kiroroku.title %>
-      </h1>
-    <% else %>
-      <h1 class="text-3xl font-bold text-gray-400">
-        人生の岐路録
-      </h1>
-    <% end %>
+    <div class="flex flex-wrap items-center gap-4">
+      <% if @kiroroku&.title.present? %>
+        <h1 class="text-3xl font-bold">
+          <%= @kiroroku.title %>
+        </h1>
+      <% else %>
+        <h1 class="text-3xl font-bold text-gray-400">
+          人生の岐路録
+        </h1>
+      <% end %>
+
+      <%# 岐路録全体の公開状態 %>
+      <% if @kiroroku&.published? %>
+        <span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-sm font-medium">
+          公開
+        </span>
+      <% elsif @kiroroku&.unpublished? %>
+        <span class="px-3 py-1 rounded-full bg-gray-200 text-gray-700 text-sm font-medium">
+          非公開
+        </span>
+      <% end %>
+    </div>
 
     <% if @kiroroku&.description.present? %>
       <p class="mt-4 whitespace-pre-wrap"><%= @kiroroku.description %></p>

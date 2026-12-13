@@ -8,9 +8,9 @@
 
     <%= render "shared/error_messages", object: @kiroroku %>
 
-    <%# 公開設定（Issue #22で機能を実装予定） %>
+    <%# 公開設定 %>
     <div class="bg-white border border-gray-200 rounded-lg p-6 mb-6">
-      <fieldset disabled>
+      <fieldset>
         <legend class="text-lg font-bold mb-4">公開設定（岐路録全体）</legend>
 
         <div class="flex flex-wrap items-center gap-6">
@@ -25,8 +25,8 @@
           </label>
         </div>
 
-        <p class="text-sm text-gray-400 mt-3">
-          公開設定機能は準備中です。
+        <p class="text-sm text-gray-500 mt-3">
+          岐路録全体を公開しても、非公開に設定した岐路カードは公開されません。
         </p>
       </fieldset>
     </div>
