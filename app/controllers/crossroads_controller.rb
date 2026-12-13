@@ -16,7 +16,6 @@ class CrossroadsController < ApplicationController
   # 岐路カードの保存処理
   def create
     @crossroad = current_user.kiroroku.crossroads.build(crossroad_params)
-    @crossroad.publication_status = :unpublished
 
     if @crossroad.save
       redirect_to mypage_path, notice: "岐路カードを登録しました。", status: :see_other
@@ -62,7 +61,8 @@ class CrossroadsController < ApplicationController
       :choice_a,
       :choice_b,
       :selected_choice,
-      :detail
+      :detail,
+      :publication_status
     )
   end
 end

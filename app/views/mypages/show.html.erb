@@ -48,9 +48,22 @@
         <div class="absolute -left-10 top-6 w-4 h-4 rounded-full border-2 border-red-400 bg-white"></div>
           <%# 岐路カードの内容 %>
           <div class="flex-1 min-w-0">
-            <h2 class="text-lg font-bold">
-              <%= crossroad.year %>年（<%= crossroad.age %>歳）
-            </h2>
+            <div class="flex flex-wrap items-center gap-3">
+              <h2 class="text-lg font-bold">
+                <%= crossroad.year %>年（<%= crossroad.age %>歳）
+              </h2>
+
+              <%# 岐路カードの公開状態 %>
+              <% if crossroad.published? %>
+                <span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-sm font-medium">
+                  公開
+                </span>
+              <% elsif crossroad.unpublished? %>
+                <span class="px-3 py-1 rounded-full bg-gray-200 text-gray-700 text-sm font-medium">
+                  非公開
+                </span>
+              <% end %>
+            </div>
 
             <%= render "crossroads/choices", crossroad: crossroad %>
           </div>

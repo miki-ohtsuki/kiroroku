@@ -79,6 +79,31 @@
     <p class="text-sm text-gray-500">※ 任意入力</p>
   </div>
 
+  <%# 岐路カードの公開設定 %>
+  <div class="space-y-2">
+    <h2 class="font-medium">公開設定</h2>
+
+    <%= f.label :publication_status, class: "inline-flex items-center gap-3 cursor-pointer" do %>
+      <%= f.check_box :publication_status,
+        { checked: crossroad.published?, class: "sr-only peer", role: "switch", aria: { label: "この岐路カードを公開する" } },
+        "published", "unpublished" %>
+
+      <span class="relative w-12 h-7 rounded-full bg-gray-400 transition-colors
+        peer-checked:bg-green-500 peer-focus-visible:ring-2 peer-focus-visible:ring-green-600
+        after:content-[''] after:absolute after:top-1 after:left-1
+        after:w-5 after:h-5 after:bg-white after:rounded-full
+        after:transition-transform peer-checked:after:translate-x-5">
+      </span>
+
+      <span class="text-gray-700 peer-checked:hidden">非公開</span>
+      <span class="hidden text-green-700 peer-checked:inline">公開</span>
+    <% end %>
+
+    <p class="text-sm text-gray-500">
+      ※ 岐路録全体が非公開の場合、このカードを公開に設定しても第三者には表示されません。
+    </p>
+  </div>
+
   <%# キャンセル・保存ボタン %>
   <div class="flex justify-end gap-4 max-w-lg pt-4">
     <%= link_to "キャンセル", mypage_path,
