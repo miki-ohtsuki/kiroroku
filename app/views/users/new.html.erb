@@ -8,8 +8,8 @@
 
   <%# 名前 %>
   <div>
-    <%= f.label :name, "名前" %>
-    <%= f.text_field :name, class: "border border-gray-300 rounded-md p-2" %>
+    <%= f.label :name, "名前（20文字以内）" %>
+    <%= f.text_field :name, maxlength: 20, class: "border border-gray-300 rounded-md p-2" %>
   </div>
 
   <%# メールアドレス %>

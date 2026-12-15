@@ -8,8 +8,8 @@ class User < ApplicationRecord
   # ユーザーの新規作成時に岐路録を自動生成する
   after_create :create_initial_kiroroku!
 
-  # 名前の必須入力
-  validates :name, presence: true
+  # 名前の必須入力・最大20文字
+  validates :name, presence: true, length: { maximum: 20 }
 
   # メールアドレスの必須入力・重複登録防止
   validates :email, presence: true, uniqueness: true

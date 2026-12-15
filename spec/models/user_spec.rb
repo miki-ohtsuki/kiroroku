@@ -13,6 +13,22 @@ RSpec.describe User, type: :model do
       expect(user.errors).to be_of_kind(:name, :blank)
     end
 
+    it "名前が1文字の場合は有効であること" do
+      user = build(:user, name: "あ")
+      expect(user).to be_valid
+    end
+
+    it "名前が20文字の場合は有効であること" do
+      user = build(:user, name: "あ" * 20)
+      expect(user).to be_valid
+    end
+
+    it "名前が21文字の場合は無効であること" do
+      user = build(:user, name: "あ" * 21)
+      expect(user).not_to be_valid
+      expect(user.errors).to be_of_kind(:name, :too_long)
+    end
+
     it "メールアドレスが空欄の場合は無効であること" do
       user = build(:user, email: "")
       expect(user).not_to be_valid
