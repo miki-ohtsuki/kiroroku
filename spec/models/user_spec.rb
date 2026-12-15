@@ -62,4 +62,20 @@ RSpec.describe User, type: :model do
       expect(user.reload.name).to eq("変更後の名前")
     end
   end
+
+  describe "岐路録の自動生成" do
+    it "ユーザーの新規登録時に岐路録が1件生成されること" do
+      expect { create(:user) }.to change(Kiroroku, :count).by(1)
+    end
+
+    it "生成された岐路録が登録したユーザーに紐づいていること" do
+      user = create(:user)
+      expect(user.reload.kiroroku.user_id).to eq(user.id)
+    end
+
+    it "ユーザー情報を更新しても岐路録が重複生成されないこと" do
+      user = create(:user)
+      expect { user.update!(name: "変更後の名前") }.not_to change(Kiroroku, :count)
+    end
+  end
 end
