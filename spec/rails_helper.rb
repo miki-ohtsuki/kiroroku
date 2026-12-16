@@ -47,6 +47,18 @@ RSpec.configure do |config|
 
   config.include FactoryBot::Syntax::Methods
 
+  # 各テストの実行前にBulletの監視を開始する
+  config.before(:each) do
+    Bullet.start_request
+  end
+
+  # 各テストの実行後にBulletの検出結果を確認し、監視を終了する
+  config.after(:each) do
+    Bullet.perform_out_of_channel_notifications if Bullet.notification?
+  ensure
+    Bullet.end_request
+  end
+
   # You can uncomment this line to turn off ActiveRecord support entirely.
   # config.use_active_record = false
 
