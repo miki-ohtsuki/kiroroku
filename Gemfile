@@ -60,6 +60,9 @@ group :development, :test do
 
   gem "rspec-rails", "~> 8.0"
   gem "factory_bot_rails"
+
+  # N+1問題や不要な関連データの事前読み込みを検出する
+  gem "bullet"
 end
 
 group :development do
