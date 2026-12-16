@@ -21,7 +21,7 @@ default: &default
 
 local: &local
   <<: *default
-  host: db # compose.ymlで定義したサービス名
+  host: <%= ENV.fetch("DATABASE_HOST", "db") %> # 環境変数が未設定の場合はdbに接続
   username: <%= ENV["POSTGRES_USER"] %> # 環境変数から接続ユーザー名を取得
   password: <%= ENV["POSTGRES_PASSWORD"] %> # 環境変数から接続パスワードを取得
 
