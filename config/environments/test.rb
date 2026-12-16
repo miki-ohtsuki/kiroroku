@@ -50,4 +50,11 @@ Rails.application.configure do
 
   # Raise error when a before_action's only/except options reference missing actions.
   config.action_controller.raise_on_missing_callback_actions = true
+
+  # Railsの初期化完了後にBulletを設定する
+  config.after_initialize do
+    Bullet.enable = true        # Bulletの検出機能を有効にする
+    Bullet.bullet_logger = true # log/bullet.logに警告を記録する
+    Bullet.raise = true         # 問題を検出した場合に例外を発生させる
+  end
 end
