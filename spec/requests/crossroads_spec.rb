@@ -42,6 +42,59 @@ RSpec.describe "Crossroads", type: :request do
     end
   end
 
+  describe "GET /crossroads/:id" do
+    it "岐路カードの詳細画面が表示される" do
+      get crossroad_path(crossroad)
+
+      expect(response).to have_http_status(:ok)
+    end
+
+    it "岐路カードの登録内容が表示される" do
+      crossroad.update!(detail: "人生の選択についての詳細文章")
+
+      get crossroad_path(crossroad)
+
+      expect(response.body).to include("岐路カード詳細")
+      expect(response.body).to include("#{crossroad.year}年（#{crossroad.age}歳）")
+      expect(response.body).to include(crossroad.choice_a)
+      expect(response.body).to include(crossroad.choice_b)
+      expect(response.body).to include(crossroad.detail)
+    end
+
+    it "詳細文章が未入力の場合は案内文が表示される" do
+      crossroad.update!(detail: nil)
+
+      get crossroad_path(crossroad)
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("詳細はまだ入力されていません。")
+    end
+
+    it "本人は非公開の岐路カードの詳細を閲覧できる" do
+      crossroad.update!(publication_status: :unpublished)
+
+      get crossroad_path(crossroad)
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to match(/>\s*非公開\s*<\/span>/)
+    end
+
+    it "本人は公開の岐路カードの詳細を閲覧できる" do
+      crossroad.update!(publication_status: :published)
+
+      get crossroad_path(crossroad)
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to match(/>\s*公開\s*<\/span>/)
+    end
+
+    it "岐路カードの編集画面へのリンクが表示される" do
+      get crossroad_path(crossroad)
+
+      expect(response.body).to include("href=\"#{edit_crossroad_path(crossroad)}\"")
+    end
+  end
+
   describe "GET /crossroads/:id/edit" do
     it "岐路カードの編集画面が表示される" do
       get edit_crossroad_path(crossroad)

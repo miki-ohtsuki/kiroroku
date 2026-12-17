@@ -54,6 +54,12 @@ RSpec.describe "Access control", type: :request do
       expect(response).to redirect_to(login_path)
     end
 
+    it "岐路カードの詳細画面にアクセスできない" do
+      get crossroad_path(crossroad)
+
+      expect(response).to redirect_to(login_path)
+    end
+
     it "岐路カードの編集画面にアクセスできない" do
       get edit_crossroad_path(crossroad)
 
@@ -97,6 +103,23 @@ RSpec.describe "Access control", type: :request do
       }
     end
 
+    it "他のユーザーの公開の岐路カードの詳細画面にアクセスできない" do
+      other_user.kiroroku.update!(publication_status: :published)
+      other_crossroad.update!(publication_status: :published)
+
+      get crossroad_path(other_crossroad)
+
+      expect(response).to have_http_status(:not_found)
+    end
+
+    it "他のユーザーの非公開の岐路カードの詳細画面にアクセスできない" do
+      other_crossroad.update!(publication_status: :unpublished)
+
+      get crossroad_path(other_crossroad)
+
+      expect(response).to have_http_status(:not_found)
+    end
+
     it "他のユーザーの岐路カードの編集画面にアクセスできない" do
       get edit_crossroad_path(other_crossroad)
 
@@ -122,6 +145,23 @@ RSpec.describe "Access control", type: :request do
       }.not_to change(Crossroad, :count)
 
       expect(Crossroad.exists?(other_crossroad.id)).to be(true)
+      expect(response).to have_http_status(:not_found)
+    end
+  end
+
+  describe "存在しない岐路カードへのアクセス制御" do
+    let(:user) { create(:user) }
+
+    before do
+      post login_path, params: {
+        email: user.email,
+        password: "testpassword12345"
+      }
+    end
+
+    it "存在しない岐路カードの詳細画面にアクセスできない" do
+      get crossroad_path(id: Crossroad.maximum(:id).to_i + 1)
+
       expect(response).to have_http_status(:not_found)
     end
   end
