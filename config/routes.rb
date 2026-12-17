@@ -21,8 +21,8 @@ Rails.application.routes.draw do
   get "mypage", to: "mypages#show", as: :mypage
   # 岐路録全体の設定・編集
   resource :kiroroku, only: [ :edit, :update ]
-  # 岐路カード新規作成・編集・削除
-  resources :crossroads, only: [ :new, :create, :edit, :update, :destroy ]
+  # 岐路カード新規作成・詳細表示・編集・削除
+  resources :crossroads, only: [ :new, :create, :show, :edit, :update, :destroy ]
   # ログイン
   get "login", to: "user_sessions#new"
   post "login", to: "user_sessions#create"

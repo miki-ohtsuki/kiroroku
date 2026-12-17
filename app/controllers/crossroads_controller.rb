@@ -5,8 +5,8 @@ class CrossroadsController < ApplicationController
   # 岐路カードの操作にはログイン必須
   before_action :require_login
 
-  # 編集・更新・削除対象の岐路カードを取得
-  before_action :set_crossroad, only: [ :edit, :update, :destroy ]
+  # 詳細表示・編集・更新・削除対象の岐路カードを取得
+  before_action :set_crossroad, only: [ :show, :edit, :update, :destroy ]
 
   # 岐路カード新規作成画面の表示
   def new
@@ -22,6 +22,10 @@ class CrossroadsController < ApplicationController
     else
       render :new, status: :unprocessable_entity
     end
+  end
+
+  # 岐路カード詳細画面の表示
+  def show
   end
 
   # 岐路カード編集画面の表示
