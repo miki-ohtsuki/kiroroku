@@ -4,8 +4,41 @@
     岐路カード詳細
   </h1>
 
-  <%# 岐路カードの基本情報 %>
-  <h2 class="text-lg font-bold">
-    <%= @crossroad.year %>年（<%= @crossroad.age %>歳）
-  </h2>
+  <%# 岐路カード %>
+  <div class="border-l-2 border-gray-400 ml-3 pl-8">
+    <div class="relative border border-gray-300 rounded-lg p-6">
+      <%# タイムラインの丸 %>
+      <div class="absolute -left-10 top-6 w-4 h-4 rounded-full border-2 border-red-400 bg-white"></div>
+
+      <%# 西暦・年齢・岐路カードの公開状態 %>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-lg font-bold">
+          <%= @crossroad.year %>年（<%= @crossroad.age %>歳）
+        </h2>
+
+        <%= render "crossroads/publication_status", crossroad: @crossroad %>
+      </div>
+
+      <%# 選択肢・選んだ道の表示 %>
+      <%= render "crossroads/choices", crossroad: @crossroad %>
+    </div>
+
+    <%# 岐路カードの詳細文章 %>
+    <div class="mt-6 border border-gray-300 rounded-lg p-6">
+      <div class="flex items-center justify-between gap-4">
+        <h2 class="text-lg font-bold">詳細</h2>
+
+        <%= link_to "編集する", edit_crossroad_path(@crossroad),
+          class: "px-4 py-2 rounded-lg bg-orange-500 text-white hover:bg-orange-600" %>
+      </div>
+
+      <% if @crossroad.detail.present? %>
+        <p class="mt-4 whitespace-pre-wrap break-words"><%= @crossroad.detail %></p>
+      <% else %>
+        <p class="mt-4 text-gray-400">
+          詳細はまだ入力されていません。
+        </p>
+      <% end %>
+    </div>
+  </div>
 </div>
