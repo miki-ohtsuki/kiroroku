@@ -23,6 +23,8 @@ Rails.application.routes.draw do
   resource :kiroroku, only: [ :edit, :update ]
   # 岐路カード新規作成・詳細表示・編集・削除
   resources :crossroads, only: [ :new, :create, :show, :edit, :update, :destroy ]
+  # 岐路録公開ページ（一覧）
+  get "share/:share_token", to: "public_kirorokus#show", as: :public_kiroroku
   # ログイン
   get "login", to: "user_sessions#new"
   post "login", to: "user_sessions#create"

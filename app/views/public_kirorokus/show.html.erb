@@ -1,0 +1,13 @@
+<h1>岐路録公開ページ</h1>
+
+<h2><%= @kiroroku.title %></h2>
+<p><%= @kiroroku.description %></p>
+
+<%# 公開状態の岐路カードのみ表示する %>
+<% @crossroads.each do |crossroad| %>
+  <div>
+    <p><%= crossroad.year %>年（<%= crossroad.age %>歳）</p>
+    <p><%= crossroad.choice_a %></p>
+    <p><%= crossroad.choice_b %></p>
+  </div>
+<% end %>
