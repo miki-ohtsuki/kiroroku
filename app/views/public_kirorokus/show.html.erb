@@ -1,7 +1,5 @@
-<h1>岐路録公開ページ</h1>
-
-<h2><%= @kiroroku.title %></h2>
-<p><%= @kiroroku.description %></p>
+<%# 岐路録のタイトル・説明文 %>
+<%= render "shared/kiroroku_heading", kiroroku: @kiroroku %>
 
 <%# 公開状態の岐路カードのみ表示する %>
 <% @crossroads.each do |crossroad| %>
