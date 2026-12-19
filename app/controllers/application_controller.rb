@@ -11,4 +11,11 @@ class ApplicationController < ActionController::Base
   def not_authenticated
     redirect_to login_path, alert: "ログインしてください。", status: :see_other
   end
+
+  # ログイン済みユーザーをマイページへ遷移させる
+  def redirect_if_logged_in
+    return unless logged_in?
+
+    redirect_to mypage_path, notice: "すでにログインしています。", status: :see_other
+  end
 end

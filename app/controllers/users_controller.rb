@@ -5,6 +5,9 @@ class UsersController < ApplicationController
   # 会員情報の編集・更新はログイン必須
   before_action :require_login, only: [ :edit, :update ]
 
+  # ログイン済みユーザーの新規登録を制限する
+  before_action :redirect_if_logged_in, only: [ :new, :create ]
+
   # 会員新規登録画面の表示
   def new
     @user = User.new
