@@ -1,0 +1,27 @@
+<%# 公開岐路カード一覧 %>
+<% if crossroads.any? %>
+  <div class="space-y-6 border-l-2 border-gray-400 ml-3 pl-8">
+    <% crossroads.each do |crossroad| %>
+      <div class="relative flex items-center gap-6 border border-gray-300 rounded-lg p-6">
+        <%# タイムラインの丸 %>
+        <div class="absolute -left-10 top-6 w-4 h-4 rounded-full border-2 border-red-400 bg-white"></div>
+
+        <%# 岐路カードの内容 %>
+        <div class="flex-1 min-w-0">
+          <h2 class="text-lg font-bold">
+            <%= crossroad.year %>年（<%= crossroad.age %>歳）
+          </h2>
+
+          <%= render "crossroads/choices", crossroad: crossroad %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <%# 公開岐路カードが0枚の場合 %>
+  <div class="border-2 border-dashed border-gray-300 rounded-lg py-24 text-center">
+    <p class="text-gray-400">
+      公開されている岐路カードはありません。
+    </p>
+  </div>
+<% end %>
