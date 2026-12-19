@@ -14,6 +14,14 @@
 
           <%= render "crossroads/choices", crossroad: crossroad %>
         </div>
+
+        <%# 公開詳細画面への導線（詳細画面実装後に有効化する） %>
+        <div class="border-l border-gray-300 pl-6 shrink-0">
+          <button type="button" disabled
+            class="w-36 px-4 py-3 border border-gray-300 rounded-lg bg-gray-100 text-gray-400 cursor-not-allowed">
+            詳細を見る ＞
+          </button>
+        </div>
       </div>
     <% end %>
   </div>
