@@ -1,4 +1,6 @@
 class PublicKirorokusController < ApplicationController
+  layout "public_kiroroku"
+
   before_action :set_privacy_headers
 
   def show
