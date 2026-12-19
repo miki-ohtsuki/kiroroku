@@ -1,14 +1,6 @@
 <aside class="w-64 shrink-0 border-r px-6 py-8">
-  <%# プロフィール情報 %>
-  <div class="text-center mb-8">
-    <div class="w-24 h-24 mx-auto rounded-full bg-gray-200 flex items-center justify-center">
-      <span class="text-sm text-gray-500">プロフィール画像（準備中）</span>
-    </div>
-
-    <p class="font-bold mt-4">
-      <%= current_user.name %>
-    </p>
-  </div>
+  <%# 共通プロフィール情報 %>
+  <%= render "shared/profile", user: current_user %>
 
   <%# マイページメニュー %>
   <nav class="flex flex-col gap-4">
