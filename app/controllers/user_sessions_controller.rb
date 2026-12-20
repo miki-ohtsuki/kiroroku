@@ -1,4 +1,7 @@
 class UserSessionsController < ApplicationController
+  # ログイン済みユーザーの再ログインを制限する
+  before_action :redirect_if_logged_in, only: [ :new, :create ]
+
   def new
   end
 

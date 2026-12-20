@@ -3,14 +3,22 @@
     <%= link_to "岐路録", root_path, class: "text-2xl font-bold" %>
 
     <div class="flex items-center gap-6">
-      <% if logged_in? %>
+      <%# 管理画面ではログアウトボタンを表示する %>
+      <% if content_for?(:management_header) && logged_in? %>
         <%= button_to "ログアウト", logout_path, method: :delete %>
       <% else %>
+        <%# 紹介・公開画面の共通リンク %>
         <%= link_to "岐路録とは", root_path(anchor: "about") %>
         <%= link_to "使い方", root_path(anchor: "how-to-use") %>
         <%= link_to "岐路録カードサンプル", root_path(anchor: "samples") %>
-        <%= link_to "ログイン", login_path %>
-        <%= link_to "新規登録", new_user_path %>
+
+        <%# ログイン状態に応じて表示するリンクを切り替える %>
+        <% if logged_in? %>
+          <%= link_to "マイページ", mypage_path %>
+        <% else %>
+          <%= link_to "ログイン", login_path %>
+          <%= link_to "新規登録", new_user_path %>
+        <% end %>
       <% end %>
     </div>
   </nav>

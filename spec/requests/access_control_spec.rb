@@ -89,6 +89,68 @@ RSpec.describe "Access control", type: :request do
     end
   end
 
+  describe "ログイン済みユーザーの認証画面へのアクセス制御" do
+    let(:user) { create(:user, name: "ログイン中のユーザー") }
+    let(:other_user) { create(:user, name: "別のユーザー") }
+
+    before do
+      post login_path, params: {
+        email: user.email,
+        password: "testpassword12345"
+      }
+    end
+
+    it "ログイン画面にアクセスするとマイページへ遷移する" do
+      get login_path
+
+      expect(response).to have_http_status(:see_other)
+      expect(response).to redirect_to(mypage_path)
+      expect(flash[:notice]).to eq("すでにログインしています。")
+    end
+
+    it "別のユーザーとして再ログインできない" do
+      post login_path, params: {
+        email: other_user.email,
+        password: "testpassword12345"
+      }
+
+      expect(response).to have_http_status(:see_other)
+      expect(response).to redirect_to(mypage_path)
+      expect(flash[:notice]).to eq("すでにログインしています。")
+
+      # ログイン中のユーザーが切り替わっていないことを確認
+      get mypage_path
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include(user.name)
+      expect(response.body).not_to include(other_user.name)
+    end
+
+    it "新規登録画面にアクセスするとマイページへ遷移する" do
+      get new_user_path
+
+      expect(response).to have_http_status(:see_other)
+      expect(response).to redirect_to(mypage_path)
+      expect(flash[:notice]).to eq("すでにログインしています。")
+    end
+
+    it "ログイン済みの状態では新規登録できない" do
+      # 新規登録前の岐路録の件数を取得
+      original_kiroroku_count = Kiroroku.count
+
+      expect {
+        post users_path, params: { user: attributes_for(:user) }
+      }.not_to change(User, :count)
+
+      # 岐路録も新規作成されていないことを確認
+      expect(Kiroroku.count).to eq(original_kiroroku_count)
+
+      expect(response).to have_http_status(:see_other)
+      expect(response).to redirect_to(mypage_path)
+      expect(flash[:notice]).to eq("すでにログインしています。")
+    end
+  end
+
   describe "他のユーザーの岐路カードへのアクセス制御" do
     let(:user) { create(:user) }
     let(:other_user) { create(:user) }
