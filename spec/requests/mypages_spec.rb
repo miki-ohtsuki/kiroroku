@@ -30,6 +30,13 @@ RSpec.describe "Mypages", type: :request do
       expect(response.body).to include("href=\"#{crossroad_path(crossroad)}\"")
     end
 
+    it "岐路録共有画面へのリンクが表示される" do
+      get mypage_path
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("href=\"#{kiroroku_share_path}\"")
+    end
+
     it "岐路カードが西暦の昇順で表示される" do
       create(:crossroad, kiroroku: user.kiroroku,
              year: 2020, choice_a: "新しい年の選択肢")
