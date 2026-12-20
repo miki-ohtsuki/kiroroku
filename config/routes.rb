@@ -19,6 +19,8 @@ Rails.application.routes.draw do
   patch "profile", to: "users#update", as: :profile
   # マイページ（岐路カード一覧）
   get "mypage", to: "mypages#show", as: :mypage
+  # 岐路録共有画面
+  get "mypage/share", to: "kiroroku_shares#show", as: :kiroroku_share
   # 岐路録全体の設定・編集
   resource :kiroroku, only: [ :edit, :update ]
   # 岐路カード新規作成・詳細表示・編集・削除

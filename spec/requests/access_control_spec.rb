@@ -38,6 +38,12 @@ RSpec.describe "Access control", type: :request do
       expect(response).to redirect_to(login_path)
     end
 
+    it "岐路録共有画面にアクセスできない" do
+      get kiroroku_share_path
+
+      expect(response).to redirect_to(login_path)
+    end
+
     it "岐路カードの新規登録画面にアクセスできない" do
       get new_crossroad_path
 
