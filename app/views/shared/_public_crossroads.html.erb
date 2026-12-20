@@ -15,12 +15,18 @@
           <%= render "crossroads/choices", crossroad: crossroad %>
         </div>
 
-        <%# 公開詳細画面への導線（詳細画面実装後に有効化する） %>
+        <%# プレビューでは詳細画面への遷移を無効にする %>
         <div class="border-l border-gray-300 pl-6 shrink-0">
-          <button type="button" disabled
-            class="w-36 px-4 py-3 border border-gray-300 rounded-lg bg-gray-100 text-gray-400 cursor-not-allowed">
-            詳細を見る ＞
-          </button>
+          <% if preview %>
+            <button type="button" disabled
+              class="w-36 px-4 py-3 border border-gray-300 rounded-lg bg-gray-100 text-gray-400 cursor-not-allowed">
+              詳細を見る ＞
+            </button>
+          <% else %>
+            <%= link_to "詳細を見る ＞",
+              public_crossroad_path(share_token: kiroroku.share_token, id: crossroad.id),
+              class: "block w-36 px-4 py-3 border border-gray-300 rounded-lg text-center hover:bg-gray-100" %>
+          <% end %>
         </div>
       </div>
     <% end %>

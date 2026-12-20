@@ -1,0 +1,35 @@
+<div class="px-8 py-8">
+  <%# 岐路カード詳細画面の見出し・一覧へ戻る導線 %>
+  <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+    <h1 class="text-3xl font-bold">
+      岐路カード詳細
+    </h1>
+
+    <%= link_to "＜ 一覧に戻る",
+      public_kiroroku_path(share_token: @kiroroku.share_token),
+      class: "px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-100" %>
+  </div>
+
+  <%# 岐路カード %>
+  <div class="border-l-2 border-gray-400 ml-3 pl-8">
+    <div class="relative border border-gray-300 rounded-lg p-6">
+      <%# タイムラインの丸 %>
+      <div class="absolute -left-10 top-6 w-4 h-4 rounded-full border-2 border-red-400 bg-white"></div>
+
+      <%# 西暦・年齢 %>
+      <h2 class="text-lg font-bold">
+        <%= @crossroad.year %>年（<%= @crossroad.age %>歳）
+      </h2>
+
+      <%# 選択肢・選んだ道の表示 %>
+      <%= render "crossroads/choices", crossroad: @crossroad %>
+    </div>
+
+    <%# 岐路カードの詳細文章 %>
+    <div class="mt-6 border border-gray-300 rounded-lg p-6">
+      <h2 class="text-lg font-bold">詳細</h2>
+
+      <%= render "crossroads/detail_text", crossroad: @crossroad %>
+    </div>
+  </div>
+</div>

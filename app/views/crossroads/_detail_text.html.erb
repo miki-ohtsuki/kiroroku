@@ -1,0 +1,8 @@
+<%# 岐路カードの詳細文章を表示する %>
+<% if crossroad.detail.present? %>
+  <p class="mt-4 whitespace-pre-wrap break-words"><%= crossroad.detail %></p>
+<% else %>
+  <p class="mt-4 text-gray-400">
+    詳細はまだ入力されていません。
+  </p>
+<% end %>
