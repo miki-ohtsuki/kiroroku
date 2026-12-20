@@ -460,4 +460,217 @@ RSpec.describe "PublicKirorokus", type: :request do
       expect(public_kiroroku_path(share_token: kiroroku.reload.share_token)).to eq(path)
     end
   end
+
+  describe "GET /share/:share_token/crossroads/:id" do
+    it "未ログインユーザーでも公開岐路カードの詳細を閲覧できる" do
+      # 準備：岐路録全体と岐路カードを公開にする
+      kiroroku.update!(publication_status: :published)
+      crossroad = create(
+        :crossroad,
+        kiroroku: kiroroku,
+        publication_status: :published
+      )
+
+      # 公開詳細ページにアクセスする
+      get public_crossroad_path(
+        share_token: kiroroku.share_token,
+        id: crossroad.id
+      )
+
+      # 正常に表示されることを確認する
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("岐路カード詳細")
+      expect(response.body).to include("#{crossroad.year}年（#{crossroad.age}歳）")
+
+      # プライバシー保護用のレスポンスヘッダーを確認する
+      expect(response.headers["X-Robots-Tag"]).to eq("noindex")
+      expect(response.headers["Cache-Control"]).to include("no-store")
+    end
+
+    it "岐路録全体が公開でも非公開の岐路カードの詳細は閲覧できない" do
+      # 準備：岐路録全体を公開、岐路カードを非公開にする
+      kiroroku.update!(publication_status: :published)
+      crossroad = create(
+        :crossroad,
+        kiroroku: kiroroku,
+        publication_status: :unpublished
+      )
+
+      # 非公開の岐路カードの詳細ページにアクセスする
+      get public_crossroad_path(
+        share_token: kiroroku.share_token,
+        id: crossroad.id
+      )
+
+      # 404が返り、非公開カードの情報が表示されないことを確認する
+      expect(response).to have_http_status(:not_found)
+      expect(response.body).not_to include(crossroad.choice_a)
+      expect(response.body).not_to include("岐路カード詳細")
+
+      # 404レスポンスにもプライバシー保護が適用されることを確認する
+      expect(response.headers["X-Robots-Tag"]).to eq("noindex")
+      expect(response.headers["Cache-Control"]).to include("no-store")
+    end
+
+    it "岐路録全体が非公開の場合は公開岐路カードの詳細も閲覧できない" do
+      # 準備：岐路録全体を非公開、岐路カードを公開にする
+      kiroroku.update!(publication_status: :unpublished)
+      crossroad = create(
+        :crossroad,
+        kiroroku: kiroroku,
+        publication_status: :published
+      )
+
+      # 公開岐路カードの詳細ページにアクセスする
+      get public_crossroad_path(
+        share_token: kiroroku.share_token,
+        id: crossroad.id
+      )
+
+      # 404が返り、岐路カードの情報が表示されないことを確認する
+      expect(response).to have_http_status(:not_found)
+      expect(response.body).not_to include(crossroad.choice_a)
+      expect(response.body).not_to include("岐路カード詳細")
+
+      # プライバシー保護用のレスポンスヘッダーを確認する
+      expect(response.headers["X-Robots-Tag"]).to eq("noindex")
+      expect(response.headers["Cache-Control"]).to include("no-store")
+    end
+
+    it "岐路録全体と岐路カードがともに非公開の場合は閲覧できない" do
+      # 準備：岐路録全体と岐路カードを非公開にする
+      kiroroku.update!(publication_status: :unpublished)
+      crossroad = create(
+        :crossroad,
+        kiroroku: kiroroku,
+        publication_status: :unpublished
+      )
+
+      # 非公開の岐路カードの詳細ページにアクセスする
+      get public_crossroad_path(
+        share_token: kiroroku.share_token,
+        id: crossroad.id
+      )
+
+      # 404が返り、岐路カードの情報が表示されないことを確認する
+      expect(response).to have_http_status(:not_found)
+      expect(response.body).not_to include(crossroad.choice_a)
+      expect(response.body).not_to include("岐路カード詳細")
+
+      # プライバシー保護用のレスポンスヘッダーを確認する
+      expect(response.headers["X-Robots-Tag"]).to eq("noindex")
+      expect(response.headers["Cache-Control"]).to include("no-store")
+    end
+
+    it "対象の岐路録に所属しない公開岐路カードの詳細は閲覧できない" do
+      # 準備：対象の岐路録を公開にする
+      kiroroku.update!(publication_status: :published)
+
+      # 別のユーザーの岐路録と岐路カードを公開にする
+      other_user = create(:user)
+      other_kiroroku = other_user.kiroroku
+      other_kiroroku.update!(publication_status: :published)
+      other_crossroad = create(
+        :crossroad,
+        kiroroku: other_kiroroku,
+        publication_status: :published
+      )
+
+      # 対象の共有トークンと別の岐路録のカードIDを指定する
+      get public_crossroad_path(
+        share_token: kiroroku.share_token,
+        id: other_crossroad.id
+      )
+
+      # 404が返り、所属外のカード情報が表示されないことを確認する
+      expect(response).to have_http_status(:not_found)
+      expect(response.body).not_to include(other_crossroad.choice_a)
+      expect(response.body).not_to include("岐路カード詳細")
+
+      # プライバシー保護用のレスポンスヘッダーを確認する
+      expect(response.headers["X-Robots-Tag"]).to eq("noindex")
+      expect(response.headers["Cache-Control"]).to include("no-store")
+    end
+
+    it "存在しない岐路カードIDでは詳細を閲覧できない" do
+      # 準備：岐路録全体を公開にする
+      kiroroku.update!(publication_status: :published)
+
+      # 存在しない岐路カードIDを用意する
+      nonexistent_id = Crossroad.maximum(:id).to_i + 1
+
+      # 存在しない岐路カードの詳細ページにアクセスする
+      get public_crossroad_path(
+        share_token: kiroroku.share_token,
+        id: nonexistent_id
+      )
+
+      # 404が返ることを確認する
+      expect(response).to have_http_status(:not_found)
+      expect(response.body).not_to include("岐路カード詳細")
+
+      # プライバシー保護用のレスポンスヘッダーを確認する
+      expect(response.headers["X-Robots-Tag"]).to eq("noindex")
+      expect(response.headers["Cache-Control"]).to include("no-store")
+    end
+
+    it "存在しない共有トークンでは公開岐路カードの詳細を閲覧できない" do
+      # 準備：公開状態の岐路録と岐路カードを用意する
+      kiroroku.update!(publication_status: :published)
+      crossroad = create(
+        :crossroad,
+        kiroroku: kiroroku,
+        publication_status: :published
+      )
+
+      # 存在しない共有トークンと実在するカードIDを指定する
+      get public_crossroad_path(
+        share_token: "invalid-test-token",
+        id: crossroad.id
+      )
+
+      # 404が返り、岐路カードの情報が表示されないことを確認する
+      expect(response).to have_http_status(:not_found)
+      expect(response.body).not_to include(crossroad.choice_a)
+      expect(response.body).not_to include("岐路カード詳細")
+
+      # プライバシー保護用のレスポンスヘッダーを確認する
+      expect(response.headers["X-Robots-Tag"]).to eq("noindex")
+      expect(response.headers["Cache-Control"]).to include("no-store")
+    end
+
+    it "所有者本人でも公開詳細ページでは非公開の岐路カードを閲覧できない" do
+      # 準備：岐路録全体を公開、岐路カードを非公開にする
+      kiroroku.update!(publication_status: :published)
+      crossroad = create(
+        :crossroad,
+        kiroroku: kiroroku,
+        publication_status: :unpublished
+      )
+
+      # 岐路録の所有者本人でログインする
+      post login_path, params: {
+        email: user.email,
+        password: "testpassword12345"
+      }
+
+      # ログインに成功したことを確認する
+      expect(response).to redirect_to(mypage_path)
+
+      # 非公開の岐路カードの公開詳細ページにアクセスする
+      get public_crossroad_path(
+        share_token: kiroroku.share_token,
+        id: crossroad.id
+      )
+
+      # 所有者本人でも404が返ることを確認する
+      expect(response).to have_http_status(:not_found)
+      expect(response.body).not_to include(crossroad.choice_a)
+      expect(response.body).not_to include("岐路カード詳細")
+
+      # プライバシー保護用のレスポンスヘッダーを確認する
+      expect(response.headers["X-Robots-Tag"]).to eq("noindex")
+      expect(response.headers["Cache-Control"]).to include("no-store")
+    end
+  end
 end

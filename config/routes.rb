@@ -25,6 +25,8 @@ Rails.application.routes.draw do
   resources :crossroads, only: [ :new, :create, :show, :edit, :update, :destroy ]
   # 岐路録公開ページ（一覧）
   get "share/:share_token", to: "public_kirorokus#show", as: :public_kiroroku
+  # 岐路録公開ページ（詳細）
+  get "share/:share_token/crossroads/:id", to: "public_kirorokus#detail", as: :public_crossroad
   # ログイン
   get "login", to: "user_sessions#new"
   post "login", to: "user_sessions#create"
