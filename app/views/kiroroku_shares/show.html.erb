@@ -1,4 +1,26 @@
 <div class="px-8 py-8">
   <%# 共有画面の見出し %>
   <h1 class="text-2xl font-bold mb-6">岐路録共有</h1>
+
+  <%# 非公開時の案内 %>
+  <% if @kiroroku.unpublished? %>
+    <div class="bg-gray-100 rounded-lg p-4 mb-6">
+      <p class="font-medium">
+        現在、あなたの岐路録は非公開です。
+      </p>
+      <p class="text-sm text-gray-600 mt-2">
+        共有するには、サイドメニューの「岐路録全体設定」から公開状態に変更してください。
+      </p>
+    </div>
+  <% end %>
+
+  <%# URL共有領域 %>
+  <section class="border border-gray-200 rounded-lg p-6 mb-6">
+    <h2 class="text-lg font-bold mb-4">共有URL</h2>
+  </section>
+
+  <%# プレビュー表示領域 %>
+  <section class="border border-gray-200 rounded-lg p-6">
+    <h2 class="text-lg font-bold mb-4">プレビュー</h2>
+  </section>
 </div>
