@@ -2,6 +2,9 @@
   <%# 岐路録のタイトル・説明文 %>
   <%= render "shared/kiroroku_heading", kiroroku: @kiroroku %>
 
-  <%# 公開岐路カード一覧 %>
-  <%= render "shared/public_crossroads", crossroads: @crossroads %>
+  <%# 公開岐路カード一覧（詳細リンクを有効にする） %>
+  <%= render "shared/public_crossroads",
+    crossroads: @crossroads,
+    kiroroku: @kiroroku,
+    preview: false %>
 </div>

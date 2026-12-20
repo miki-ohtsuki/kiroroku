@@ -177,7 +177,7 @@ RSpec.describe "PublicKirorokus", type: :request do
       expect(choices[1].at_css("svg")).to be_nil
     end
 
-        it "選択肢Bを選んだ場合はBだけが赤い楕円で囲まれる" do
+    it "選択肢Bを選んだ場合はBだけが赤い楕円で囲まれる" do
       # 準備：選択肢Bを選んだ公開カードを用意する
       kiroroku.update!(publication_status: :published)
 
@@ -207,12 +207,12 @@ RSpec.describe "PublicKirorokus", type: :request do
       expect(choices[1].at_css('svg path[stroke="#ff321c"]')).not_to be_nil
     end
 
-        it "公開カードごとに詳細ボタンが無効状態で表示される" do
+    it "公開カードごとに正しい詳細リンクが表示される" do
       # 準備：岐路録全体を公開にする
       kiroroku.update!(publication_status: :published)
 
       # 公開カードを2枚作成する
-      create_list(:crossroad, 2,
+      crossroads = create_list(:crossroad, 2,
         kiroroku: kiroroku,
         publication_status: :published
       )
@@ -220,21 +220,26 @@ RSpec.describe "PublicKirorokus", type: :request do
       # 実行：共有URLにアクセスする
       get public_kiroroku_path(share_token: kiroroku.share_token)
 
-      # 検証：公開カードの枚数と詳細ボタンの数が一致する
+      # 検証：公開カードの枚数と詳細リンクの数が一致する
       expect(response).to have_http_status(:ok)
 
       html = Nokogiri::HTML(response.body)
-      buttons = html.css("button[disabled]")
+      links = html.css("a").select { |link| link.text.strip == "詳細を見る ＞" }
 
-      expect(buttons.size).to eq(2)
+      expect(links.size).to eq(2)
 
-      # 両方の詳細ボタンの表示内容を確認する
-      buttons.each do |button|
-        expect(button.text.strip).to eq("詳細を見る ＞")
+      # 各カードの詳細リンクが正しいURLを指していることを確認する
+      crossroads.each do |crossroad|
+        path = public_crossroad_path(
+          share_token: kiroroku.share_token,
+          id: crossroad.id
+        )
+
+        expect(links.count { |link| link["href"] == path }).to eq(1)
       end
     end
 
-        it "所有者本人でも公開ページに管理用ボタンや公開状態バッジは表示されない" do
+    it "所有者本人でも公開ページに管理用ボタンや公開状態バッジは表示されない" do
       # 準備：公開状態の岐路録と岐路カードを用意する
       kiroroku.update!(publication_status: :published)
 
@@ -269,7 +274,7 @@ RSpec.describe "PublicKirorokus", type: :request do
       expect(badges).not_to include("非公開")
     end
 
-        it "別のログイン済みユーザーが閲覧しても所有者のプロフィールが表示される" do
+    it "別のログイン済みユーザーが閲覧しても所有者のプロフィールが表示される" do
       # 準備：岐路録の所有者と閲覧者を用意する
       user.update!(name: "岐路録の所有者")
       kiroroku.update!(publication_status: :published)
@@ -671,6 +676,34 @@ RSpec.describe "PublicKirorokus", type: :request do
       # プライバシー保護用のレスポンスヘッダーを確認する
       expect(response.headers["X-Robots-Tag"]).to eq("noindex")
       expect(response.headers["Cache-Control"]).to include("no-store")
+    end
+
+    it "公開詳細ページに公開一覧へ戻るリンクが表示される" do
+      # 準備：岐路録全体と岐路カードを公開にする
+      kiroroku.update!(publication_status: :published)
+      crossroad = create(
+        :crossroad,
+        kiroroku: kiroroku,
+        publication_status: :published
+      )
+
+      # 公開詳細ページにアクセスする
+      get public_crossroad_path(
+        share_token: kiroroku.share_token,
+        id: crossroad.id
+      )
+
+      expect(response).to have_http_status(:ok)
+
+      # 公開一覧へ戻るリンクを取得する
+      html = Nokogiri::HTML(response.body)
+      link = html.css("a").find { |a| a.text.strip == "＜ 一覧に戻る" }
+
+      # 正しい公開一覧URLを指していることを確認する
+      expect(link).not_to be_nil
+      expect(link["href"]).to eq(
+        public_kiroroku_path(share_token: kiroroku.share_token)
+      )
     end
   end
 end

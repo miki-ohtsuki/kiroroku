@@ -1,8 +1,14 @@
 <div class="px-8 py-8">
-  <%# 岐路カード詳細画面の見出し %>
-  <h1 class="text-3xl font-bold mb-8">
-    岐路カード詳細
-  </h1>
+  <%# 岐路カード詳細画面の見出し・一覧へ戻る導線 %>
+  <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+    <h1 class="text-3xl font-bold">
+      岐路カード詳細
+    </h1>
+
+    <%= link_to "＜ 一覧に戻る",
+      public_kiroroku_path(share_token: @kiroroku.share_token),
+      class: "px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-100" %>
+  </div>
 
   <%# 岐路カード %>
   <div class="border-l-2 border-gray-400 ml-3 pl-8">
