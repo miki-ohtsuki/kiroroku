@@ -17,6 +17,74 @@ RSpec.describe "PublicKirorokus", type: :request do
       expect(response).to have_http_status(:ok)
       expect(response.body).to include(kiroroku.title)
       expect(response.body).to include(kiroroku.description)
+
+      # 岐路録の所有者のプロフィール情報が表示される
+      expect(response.body).to include(user.name)
+      expect(response.body).to include("プロフィール画像（準備中）")
+
+      # 未ログイン時のヘッダーが表示される
+      expect(response.body).to include("ログイン")
+      expect(response.body).to include("新規登録")
+      expect(response.body).not_to include("マイページ")
+      expect(response.body).not_to include("ログアウト")
+    end
+
+    it "タイトルのみ入力されている場合はタイトルだけ表示される" do
+      # 準備：タイトルのみ入力した公開岐路録を用意する
+      kiroroku.update!(
+        publication_status: :published,
+        title: "私の人生の岐路録",
+        description: nil
+      )
+
+      # 実行：共有URLにアクセスする
+      get public_kiroroku_path(share_token: kiroroku.share_token)
+
+      # 検証：タイトルが表示され、説明文の要素は生成されない
+      expect(response).to have_http_status(:ok)
+
+      html = Nokogiri::HTML(response.body)
+      expect(html.at_css("h1").text.strip).to eq(kiroroku.title)
+      expect(html.at_css("p.whitespace-pre-wrap")).to be_nil
+    end
+
+    it "説明文のみ入力されている場合は説明文だけ表示される" do
+      # 準備：説明文のみ入力した公開岐路録を用意する
+      kiroroku.update!(
+        publication_status: :published,
+        title: nil,
+        description: "私の人生の選択を紹介します。"
+      )
+
+      # 実行：共有URLにアクセスする
+      get public_kiroroku_path(share_token: kiroroku.share_token)
+
+      # 検証：説明文が表示され、タイトルの要素は生成されない
+      expect(response).to have_http_status(:ok)
+
+      html = Nokogiri::HTML(response.body)
+      expect(html.at_css("h1")).to be_nil
+      expect(html.at_css("p.whitespace-pre-wrap").text.strip).to eq(kiroroku.description)
+    end
+
+    it "タイトルと説明文が両方未入力の場合は表示領域が生成されない" do
+      # 準備：タイトルと説明文が未入力の公開岐路録を用意する
+      kiroroku.update!(
+        publication_status: :published,
+        title: nil,
+        description: nil
+      )
+
+      # 実行：共有URLにアクセスする
+      get public_kiroroku_path(share_token: kiroroku.share_token)
+
+      # 検証：タイトルと説明文の表示要素が生成されない
+      expect(response).to have_http_status(:ok)
+
+      html = Nokogiri::HTML(response.body)
+      expect(html.at_css("h1")).to be_nil
+      expect(html.at_css("p.whitespace-pre-wrap")).to be_nil
+      expect(html.at_css("div.px-8.py-8 > div.mb-8")).to be_nil
     end
 
     it "岐路録全体が非公開の場合は公開カードがあっても閲覧できない" do
@@ -79,6 +147,159 @@ RSpec.describe "PublicKirorokus", type: :request do
       expect(response.body).not_to include(unpublished_crossroad.choice_a)
     end
 
+    it "選択肢Aを選んだ場合はAだけが赤い楕円で囲まれる" do
+      # 準備：選択肢Aを選んだ公開カードを用意する
+      kiroroku.update!(publication_status: :published)
+
+      crossroad = create(:crossroad,
+        kiroroku: kiroroku,
+        publication_status: :published,
+        choice_a: "今の仕事を続ける",
+        choice_b: "新しい仕事に挑戦する",
+        selected_choice: :a
+      )
+
+      # 実行：共有URLにアクセスする
+      get public_kiroroku_path(share_token: kiroroku.share_token)
+
+      # 検証：両方の選択肢が表示される
+      expect(response).to have_http_status(:ok)
+
+      html = Nokogiri::HTML(response.body)
+      choices = html.css("div.rounded-full.bg-gray-100")
+
+      expect(choices.size).to eq(2)
+      expect(choices[0].text.strip).to eq(crossroad.choice_a)
+      expect(choices[1].text.strip).to eq(crossroad.choice_b)
+
+      # 選択肢Aだけに赤い楕円が表示される
+      expect(choices[0].at_css('svg path[stroke="#ff321c"]')).not_to be_nil
+      expect(choices[1].at_css("svg")).to be_nil
+    end
+
+        it "選択肢Bを選んだ場合はBだけが赤い楕円で囲まれる" do
+      # 準備：選択肢Bを選んだ公開カードを用意する
+      kiroroku.update!(publication_status: :published)
+
+      crossroad = create(:crossroad,
+        kiroroku: kiroroku,
+        publication_status: :published,
+        choice_a: "今の仕事を続ける",
+        choice_b: "新しい仕事に挑戦する",
+        selected_choice: :b
+      )
+
+      # 実行：共有URLにアクセスする
+      get public_kiroroku_path(share_token: kiroroku.share_token)
+
+      # 検証：両方の選択肢が表示される
+      expect(response).to have_http_status(:ok)
+
+      html = Nokogiri::HTML(response.body)
+      choices = html.css("div.rounded-full.bg-gray-100")
+
+      expect(choices.size).to eq(2)
+      expect(choices[0].text.strip).to eq(crossroad.choice_a)
+      expect(choices[1].text.strip).to eq(crossroad.choice_b)
+
+      # 選択肢Bだけに赤い楕円が表示される
+      expect(choices[0].at_css("svg")).to be_nil
+      expect(choices[1].at_css('svg path[stroke="#ff321c"]')).not_to be_nil
+    end
+
+        it "公開カードごとに詳細ボタンが無効状態で表示される" do
+      # 準備：岐路録全体を公開にする
+      kiroroku.update!(publication_status: :published)
+
+      # 公開カードを2枚作成する
+      create_list(:crossroad, 2,
+        kiroroku: kiroroku,
+        publication_status: :published
+      )
+
+      # 実行：共有URLにアクセスする
+      get public_kiroroku_path(share_token: kiroroku.share_token)
+
+      # 検証：公開カードの枚数と詳細ボタンの数が一致する
+      expect(response).to have_http_status(:ok)
+
+      html = Nokogiri::HTML(response.body)
+      buttons = html.css("button[disabled]")
+
+      expect(buttons.size).to eq(2)
+
+      # 両方の詳細ボタンの表示内容を確認する
+      buttons.each do |button|
+        expect(button.text.strip).to eq("詳細を見る ＞")
+      end
+    end
+
+        it "所有者本人でも公開ページに管理用ボタンや公開状態バッジは表示されない" do
+      # 準備：公開状態の岐路録と岐路カードを用意する
+      kiroroku.update!(publication_status: :published)
+
+      crossroad = create(:crossroad,
+        kiroroku: kiroroku,
+        publication_status: :published
+      )
+
+      # 岐路録の所有者本人でログインする
+      post login_path, params: {
+        email: user.email,
+        password: "testpassword12345"
+      }
+
+      # 実行：共有URLにアクセスする
+      get public_kiroroku_path(share_token: kiroroku.share_token)
+
+      # 検証：公開ページが正常に表示される
+      expect(response).to have_http_status(:ok)
+
+      html = Nokogiri::HTML(response.body)
+
+      # 本人専用の操作リンクが表示されない
+      expect(html.at_css("a[href='#{new_crossroad_path}']")).to be_nil
+      expect(html.at_css("a[href='#{edit_crossroad_path(crossroad)}']")).to be_nil
+      expect(response.body).not_to include("削除する")
+
+      # 公開・非公開バッジが表示されない
+      badges = html.css("span.rounded-full").map { |badge| badge.text.strip }
+
+      expect(badges).not_to include("公開")
+      expect(badges).not_to include("非公開")
+    end
+
+        it "別のログイン済みユーザーが閲覧しても所有者のプロフィールが表示される" do
+      # 準備：岐路録の所有者と閲覧者を用意する
+      user.update!(name: "岐路録の所有者")
+      kiroroku.update!(publication_status: :published)
+
+      other_user = create(:user, name: "閲覧中のユーザー")
+
+      # 閲覧者としてログインする
+      post login_path, params: {
+        email: other_user.email,
+        password: "testpassword12345"
+      }
+
+      # 実行：所有者の共有URLにアクセスする
+      get public_kiroroku_path(share_token: kiroroku.share_token)
+
+      # 検証：所有者のプロフィールが表示される
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include(user.name)
+      expect(response.body).not_to include(other_user.name)
+      expect(response.body).to include("プロフィール画像（準備中）")
+
+      # ログイン済みユーザー向けのヘッダーが表示される
+      html = Nokogiri::HTML(response.body)
+
+      expect(html.at_css("header a[href='#{mypage_path}']").text.strip).to eq("マイページ")
+      expect(html.at_css("header a[href='#{login_path}']")).to be_nil
+      expect(html.at_css("header a[href='#{new_user_path}']")).to be_nil
+      expect(html.at_css("header form[action='#{logout_path}']")).to be_nil
+    end
+
     it "公開カードが0枚でも公開状態の岐路録を閲覧できる" do
       # 準備：岐路録全体を公開にする
       kiroroku.update!(
@@ -100,6 +321,9 @@ RSpec.describe "PublicKirorokus", type: :request do
       expect(response).to have_http_status(:ok)
       expect(response.body).to include(kiroroku.title)
       expect(response.body).not_to include(crossroad.choice_a)
+
+      # 公開カードが0枚の場合の案内文が表示される
+      expect(response.body).to include("公開されている岐路カードはありません。")
     end
 
     it "公開カードが西暦の昇順で表示される" do
@@ -129,6 +353,11 @@ RSpec.describe "PublicKirorokus", type: :request do
 
       # 検証：古い年代のカードが先に表示される
       expect(response).to have_http_status(:ok)
+
+      # 西暦と年齢が正しく表示されることを確認する
+      expect(response.body).to include("2010年（20歳）")
+      expect(response.body).to include("2020年（30歳）")
+
       expect(response.body).to include(older_crossroad.choice_a)
       expect(response.body).to include(newer_crossroad.choice_a)
       expect(response.body.index(older_crossroad.choice_a)).to be < response.body.index(newer_crossroad.choice_a)
