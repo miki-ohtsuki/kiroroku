@@ -32,13 +32,8 @@
           class: "px-4 py-2 rounded-lg bg-orange-500 text-white hover:bg-orange-600" %>
       </div>
 
-      <% if @crossroad.detail.present? %>
-        <p class="mt-4 whitespace-pre-wrap break-words"><%= @crossroad.detail %></p>
-      <% else %>
-        <p class="mt-4 text-gray-400">
-          詳細はまだ入力されていません。
-        </p>
-      <% end %>
+      <%# 詳細文章の共通パーシャル %>
+      <%= render "crossroads/detail_text", crossroad: @crossroad %>
     </div>
   </div>
 </div>
