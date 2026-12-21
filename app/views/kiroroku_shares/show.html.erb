@@ -17,6 +17,22 @@
   <%# URL共有領域 %>
   <section class="border border-gray-200 rounded-lg p-6 mb-6">
     <h2 class="text-lg font-bold mb-4">共有URL</h2>
+
+    <%# 共有URLの表示 %>
+    <%= text_field_tag :share_url, @share_url,
+        readonly: true,
+        aria: { label: "共有URL" },
+        class: "w-full border border-gray-300 rounded-lg p-3 bg-gray-50 text-sm" %>
+
+    <%# 共有URLに関する補足説明 %>
+    <div class="flex items-start gap-2 text-sm text-gray-600 mt-3">
+      <span>※</span>
+      <div class="space-y-1">
+        <p>共有URLを知っている方は、公開設定された岐路カードを閲覧できます。</p>
+        <p>岐路録全体を非公開にすると閲覧できなくなります。</p>
+        <p>再公開しても共有URLは変わりません。</p>
+      </div>
+    </div>
   </section>
 
   <%# プレビュー表示領域 %>
