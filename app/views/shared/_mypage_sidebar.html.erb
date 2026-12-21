@@ -1,23 +1,27 @@
-<aside class="w-64 shrink-0 border-r px-6 py-8">
+<aside class="w-64 shrink-0 bg-[#FFFBF5] px-6 py-8">
   <%# 共通プロフィール情報 %>
   <%= render "shared/profile", user: current_user %>
 
   <%# マイページメニュー %>
   <nav class="flex flex-col gap-4">
     <%= link_to "岐路カード一覧", mypage_path,
-      class: "font-medium" %>
+      class: "bg-white border border-[#65BDB4] rounded-lg px-3 py-3 text-center text-sm font-medium text-gray-700 hover:bg-[#E5F4F1]" %>
 
     <%= link_to "岐路録全体設定", edit_kiroroku_path,
-      class: "font-medium" %>
+      class: "bg-white border border-[#65BDB4] rounded-lg px-3 py-3 text-center text-sm font-medium text-gray-700 hover:bg-[#E5F4F1]" %>
 
     <%= link_to "会員情報設定", edit_profile_path,
-      class: "font-medium" %>
+      class: "bg-white border border-[#65BDB4] rounded-lg px-3 py-3 text-center text-sm font-medium text-gray-700 hover:bg-[#E5F4F1]" %>
 
     <%= link_to "岐路録共有", kiroroku_share_path,
-      class: "font-medium" %>
+      class: "bg-white border border-[#65BDB4] rounded-lg px-3 py-3 text-center text-sm font-medium text-gray-700 hover:bg-[#E5F4F1]" %>
 
-    <span class="text-gray-400">タグ検索（準備中）</span>
+    <span class="bg-gray-100 border border-gray-300 rounded-lg px-3 py-3 text-center text-sm text-gray-400">
+      タグ検索（準備中）
+    </span>
 
-    <span class="text-gray-400">ブックマーク一覧（準備中）</span>
+    <span class="bg-gray-100 border border-gray-300 rounded-lg px-3 py-3 text-center text-sm text-gray-400">
+      ブックマーク一覧（準備中）
+    </span>
   </nav>
 </aside>

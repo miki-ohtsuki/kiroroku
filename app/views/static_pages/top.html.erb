@@ -1,131 +1,171 @@
-<div>
-  <h1 class="text-4xl font-bold text-center mt-10">
-    岐路録
-  </h1>
+<div class="flex-1 bg-[#FFFBF5]">
+  <div class="text-center py-16 px-8">
+    <h1 class="text-5xl font-bold text-gray-800">
+      <ruby>岐路録<rt class="text-base">きろろく</rt></ruby>
+    </h1>
 
-  <p class="text-center mt-4">
-    人生の選択を記録する自己紹介アプリ
-  </p>
-</div>
+    <p class="text-2xl font-bold text-gray-800 mt-8">
+      選んだ道も、選ばなかった道も。
+    </p>
 
-<section id="about" class="bg-gray-100 py-12 px-8 mt-10">
-  <h2 class="text-2xl font-bold text-center">
-    岐路録とは？
-  </h2>
-
-  <p class="text-center mt-6">
-    人生の岐路で選んだ道と、選ばなかった道を記録する、
-    新しい形の自己紹介アプリです。
-  </p>
-</section>
-
-<section id="how-to-use" class="py-12 px-8">
-  <h2 class="text-2xl font-bold text-center">
-    使い方
-  </h2>
-
-  <div class="grid grid-cols-3 gap-6 mt-8">
-    <div class="border rounded-lg p-6 text-center">
-      <p>STEP 1</p>
-      <h3 class="text-xl font-bold mt-4">
-        岐路を登録する
-      </h3>
-      <p class="mt-4">
-        選んだ道と選ばなかった道を記録する。
-      </p>
-    </div>
-
-    <div class="border rounded-lg p-6 text-center">
-      <p>STEP 2</p>
-      <h3 class="text-xl font-bold mt-4">
-        岐路録を作る
-      </h3>
-      <p class="mt-4">
-        人生の岐路を時系列で振り返る。
-      </p>
-    </div>
-
-    <div class="border rounded-lg p-6 text-center">
-      <p>STEP 3</p>
-      <h3 class="text-xl font-bold mt-4">
-        岐路録を共有する
-      </h3>
-      <p class="mt-4">
-        公開URLを使って自分の経験や価値観を伝える。
-      </p>
-    </div>
+    <p class="text-gray-600 mt-4">
+      人生の選択を記録する自己紹介アプリ
+    </p>
   </div>
-</section>
 
-<section id="samples" class="bg-gray-100 py-12 px-8">
-  <h2 class="text-2xl font-bold text-center">
-    岐路録カードサンプル
-  </h2>
+  <section id="about" class="bg-[#E5F4F1] py-12 px-8 mx-8 rounded-2xl scroll-mt-24">
+    <h2 class="text-2xl font-bold text-center">岐路録とは？</h2>
+    <p class="text-center mt-6">
+      人生の岐路でどんな選択肢があり、なぜその道を選んだのか。
+    </p>
+    <p class="text-center mt-4">
+      一つひとつの選択を記録し、振り返ることで、自分の歩みや価値観を伝えることができるサービスです。
+    </p>
+  </section>
 
-  <p class="text-center mt-4">
-    4人のカードから、いろいろな人生の岐路を見てみましょう。
-  </p>
+  <section id="how-to-use" class="py-12 px-8 scroll-mt-24">
+    <h2 class="text-2xl font-bold text-center">
+      使い方
+    </h2>
 
-  <% samples = [
-    {
-      name: "Aさん",
-      crossroads: [
-        [18, "東京の大学へ進学", "地元で就職", :a],
-        [25, "今の仕事を続ける", "転職する", :b],
-        [31, "地元に引っ越す", "東京で暮らす", :a]
-      ]
-    },
-    {
-      name: "Bさん",
-      crossroads: [
-        [30, "会社員を続ける", "世界一周の旅に出る", :b],
-        [32, "日本で再就職する", "海外で働く", :b],
-        [38, "海外で暮らし続ける", "日本でゲストハウスを開く", :b]
-      ]
-    },
-    {
-      name: "Cさん",
-      crossroads: [
-        [18, "美術大学へ進学", "就職する", :a],
-        [24, "会社員を続ける", "画家として独立", :a],
-        [42, "管理職になる", "画家を目指す", :b]
-      ]
-    },
-    {
-      name: "Dさん",
-      crossroads: [
-        [60, "再雇用で働く", "夫婦で全国を旅する", :a],
-        [65, "都会で暮らす", "田舎に移住する", :b],
-        [68, "自宅で料理を楽しむ", "古民家カフェを開く", :b]
-      ]
-    }
-  ] %>
-
-  <div class="grid grid-cols-2 gap-6 mt-8">
-    <% samples.each do |person| %>
-      <div class="bg-white border rounded-lg p-6">
-        <h3 class="text-xl font-bold mb-4">
-          <%= person[:name] %>の岐路
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+      <div class="bg-white border border-[#BCE8E2] rounded-xl p-6 text-center">
+        <p>STEP 1</p>
+        <h3 class="text-xl font-bold mt-4">
+          岐路を登録する
         </h3>
+        <p class="mt-4">
+          選んだ道と選ばなかった道を記録する。
+        </p>
+      </div>
 
-        <% person[:crossroads].each do |age, choice_a, choice_b, selected| %>
-          <div class="flex items-center gap-4 py-3">
-            <span class="w-20 shrink-0">
-              <%= age %>歳
-            </span>
+      <div class="bg-white border border-[#BCE8E2] rounded-xl p-6 text-center">
+        <p>STEP 2</p>
+        <h3 class="text-xl font-bold mt-4">
+          岐路録を作る
+        </h3>
+        <p class="mt-4">
+          人生の岐路を時系列で振り返る。
+        </p>
+      </div>
 
-            <span class="flex-1 text-center px-3 py-2 border-2 rounded-full <%= selected == :a ? 'border-red-500' : 'border-transparent' %>">
-              <%= choice_a %>
-            </span>
+      <div class="bg-white border border-[#BCE8E2] rounded-xl p-6 text-center">
+        <p>STEP 3</p>
+        <h3 class="text-xl font-bold mt-4">
+          岐路録を共有する
+        </h3>
+        <p class="mt-4">
+          公開URLを使って自分の経験や価値観を伝える。
+        </p>
+      </div>
+    </div>
+  </section>
 
-            <span>or</span>
+  <section id="samples" class="py-12 px-8 scroll-mt-24">
+    <h2 class="text-2xl font-bold text-center">
+      岐路録サンプル
+    </h2>
 
-            <span class="flex-1 text-center px-3 py-2 border-2 rounded-full <%= selected == :b ? 'border-red-500' : 'border-transparent' %>">
-              <%= choice_b %>
-            </span>
+    <p class="text-center mt-4">
+      人生の選択を記録した、4人の岐路録サンプルをご覧ください。
+    </p>
+
+    <% samples = [
+      {
+        name: "Aさん",
+        crossroads: [
+          [2008, 18, "東京の大学へ進学", "地元で就職", :a],
+          [2015, 25, "今の仕事を続ける", "転職する", :b],
+          [2021, 31, "地元に引っ越す", "東京で暮らす", :a]
+        ]
+      },
+      {
+        name: "Bさん",
+        crossroads: [
+          [2015, 30, "会社員を続ける", "世界一周の旅に出る", :b],
+          [2017, 32, "日本で再就職する", "海外で働く", :b],
+          [2023, 38, "海外で暮らし続ける", "日本でゲストハウスを開く", :b]
+        ]
+      },
+      {
+        name: "Cさん",
+        crossroads: [
+          [1998, 18, "美術大学へ進学", "就職する", :a],
+          [2004, 24, "会社員を続ける", "画家として独立", :a],
+          [2022, 42, "管理職になる", "画家を目指す", :b]
+        ]
+      },
+      {
+        name: "Dさん",
+        crossroads: [
+          [2015, 60, "再雇用で働く", "夫婦で全国を旅する", :a],
+          [2020, 65, "都会で暮らす", "田舎に移住する", :b],
+          [2023, 68, "自宅で料理を楽しむ", "古民家カフェを開く", :b]
+        ]
+      }
+    ] %>
+
+    <div class="overflow-x-auto mt-8">
+      <div class="grid grid-cols-2 gap-6 min-w-[1100px]">
+        <% samples.each do |person| %>
+          <div class="bg-white border-2 border-[#65BDB4] rounded-xl p-4">
+            <h3 class="text-lg font-bold text-center mb-4">
+              <%= person[:name] %>の岐路録
+            </h3>
+
+            <div class="space-y-3">
+              <% person[:crossroads].each do |year, age, choice_a, choice_b, selected| %>
+                <div class="flex items-center gap-2 border border-[#BCE8E2] rounded-lg p-3">
+
+                  <%# 西暦・年齢 %>
+                  <div class="w-12 shrink-0 text-center text-xs">
+                    <p><%= year %>年</p>
+                    <p><%= age %>歳</p>
+                  </div>
+
+                  <%# 選択肢と選んだ道の赤い楕円 %>
+                  <% %i[a b].each do |choice| %>
+                    <div class="relative flex-1 min-w-0 px-2 py-3 text-center text-sm break-words">
+                      <%= choice == :a ? choice_a : choice_b %>
+
+                      <% if selected == choice %>
+                        <svg
+                          class="absolute inset-0 w-full h-full pointer-events-none overflow-visible"
+                          viewBox="8 34 344 74"
+                          preserveAspectRatio="none"
+                          aria-hidden="true">
+                          <path
+                            d="M242 111 C180 121 87 128 51 103 C11 76 92 34 164 27 C237 17 315 26 321 57 C329 88 246 113 187 130"
+                            fill="none"
+                            stroke="#ff321c"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            vector-effect="non-scaling-stroke" />
+                        </svg>
+                      <% end %>
+                    </div>
+
+                    <% if choice == :a %>
+                      <span class="text-xs shrink-0">or</span>
+                    <% end %>
+                  <% end %>
+
+                  <%# サンプル用の詳細ボタン %>
+                  <button type="button" disabled
+                    class="shrink-0 bg-[#E5F4F1] border border-[#BCE8E2] rounded-lg px-3 py-2 text-xs cursor-not-allowed">
+                    詳細
+                  </button>
+                </div>
+              <% end %>
+            </div>
           </div>
         <% end %>
       </div>
-    <% end %>
-  </div>
-</section>
+    </div>
+
+    <p class="text-center text-sm text-gray-600 mt-6">
+      実際の岐路録では、各カードの「詳細」ボタンから、選んだ理由や当時の気持ちなどを確認できます。
+    </p>
+  </section>
+</div>
