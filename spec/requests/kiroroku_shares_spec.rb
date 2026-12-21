@@ -113,6 +113,104 @@ RSpec.describe "KirorokuShares", type: :request do
       expect(response.body).to include("再公開しても共有URLは変わりません。")
     end
 
+    it "岐路録が公開の場合はコピーボタンが有効で表示される" do
+      user.kiroroku.update!(publication_status: :published)
+
+      get kiroroku_share_path
+
+      expect(response).to have_http_status(:ok)
+
+      html = Nokogiri::HTML(response.body)
+      button = html.at_css('button[data-action="click->clipboard#copy"]')
+
+      expect(button).to be_present
+      expect(button.text.strip).to eq("コピー")
+      expect(button["disabled"]).to be_nil
+    end
+
+    it "岐路録が非公開の場合はコピーボタンが無効で表示される" do
+      user.kiroroku.update!(publication_status: :unpublished)
+
+      get kiroroku_share_path
+
+      expect(response).to have_http_status(:ok)
+
+      html = Nokogiri::HTML(response.body)
+      button = html.at_css('button[data-action="click->clipboard#copy"]')
+
+      expect(button).to be_present
+      expect(button.text.strip).to eq("コピー")
+      expect(button.key?("disabled")).to be true
+    end
+
+    it "公開カードが0枚でも岐路録が公開の場合はコピーボタンが有効で表示される" do
+      user.kiroroku.update!(publication_status: :published)
+
+      expect(user.kiroroku.crossroads.published.count).to eq(0)
+
+      get kiroroku_share_path
+
+      expect(response).to have_http_status(:ok)
+
+      html = Nokogiri::HTML(response.body)
+      button = html.at_css('button[data-action="click->clipboard#copy"]')
+
+      expect(button).to be_present
+      expect(button["disabled"]).to be_nil
+    end
+
+    it "公開状態の切り替えに応じてコピーボタンの有効・無効が変わる" do
+      user.kiroroku.update!(publication_status: :published)
+
+      get kiroroku_share_path
+
+      expect(response).to have_http_status(:ok)
+      button = Nokogiri::HTML(response.body).at_css('button[data-action="click->clipboard#copy"]')
+      expect(button["disabled"]).to be_nil
+
+      user.kiroroku.update!(publication_status: :unpublished)
+
+      get kiroroku_share_path
+
+      expect(response).to have_http_status(:ok)
+      button = Nokogiri::HTML(response.body).at_css('button[data-action="click->clipboard#copy"]')
+      expect(button.key?("disabled")).to be true
+
+      user.kiroroku.update!(publication_status: :published)
+
+      get kiroroku_share_path
+
+      expect(response).to have_http_status(:ok)
+      button = Nokogiri::HTML(response.body).at_css('button[data-action="click->clipboard#copy"]')
+      expect(button["disabled"]).to be_nil
+    end
+
+    it "共有URLのコピー機能に必要なStimulusの属性が設定されている" do
+      get kiroroku_share_path
+
+      expect(response).to have_http_status(:ok)
+
+      html = Nokogiri::HTML(response.body)
+      section = html.at_css('section[data-controller="clipboard"]')
+
+      expect(section).to be_present
+      expect(section.at_css('input#share_url[data-clipboard-target="source"]')).to be_present
+      expect(section.at_css('button[data-action="click->clipboard#copy"]')).to be_present
+    end
+
+    it "コピー結果のメッセージ表示領域が初期状態では空で表示される" do
+      get kiroroku_share_path
+
+      expect(response).to have_http_status(:ok)
+
+      html = Nokogiri::HTML(response.body)
+      section = html.at_css('section[data-controller="clipboard"]')
+      message = section.at_css('p[data-clipboard-target="message"][role="status"]')
+
+      expect(message).to be_present
+      expect(message.text.strip).to be_empty
+    end
+
     it "岐路録が非公開の場合は案内メッセージが表示される" do
       user.kiroroku.update!(publication_status: :unpublished)
 

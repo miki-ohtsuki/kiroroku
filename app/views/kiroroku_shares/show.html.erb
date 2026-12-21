@@ -15,14 +15,28 @@
   <% end %>
 
   <%# URL共有領域 %>
-  <section class="border border-gray-200 rounded-lg p-6 mb-6">
+  <section data-controller="clipboard" class="border border-gray-200 rounded-lg p-6 mb-6">
     <h2 class="text-lg font-bold mb-4">共有URL</h2>
 
-    <%# 共有URLの表示 %>
-    <%= text_field_tag :share_url, @share_url,
-        readonly: true,
-        aria: { label: "共有URL" },
-        class: "w-full border border-gray-300 rounded-lg p-3 bg-gray-50 text-sm" %>
+    <%# 共有URLの表示・コピーボタン %>
+    <div class="flex items-center gap-2">
+      <%= text_field_tag :share_url, @share_url,
+          readonly: true,
+          aria: { label: "共有URL" },
+          data: { clipboard_target: "source" },
+          class: "w-full min-w-0 border border-gray-300 rounded-lg p-3 bg-gray-50 text-sm" %>
+
+      <%= button_tag "コピー",
+          type: "button",
+          data: { action: "click->clipboard#copy" },
+          disabled: @kiroroku.unpublished?,
+          class: "shrink-0 bg-blue-600 text-white px-4 py-3 rounded-lg hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed disabled:hover:bg-gray-300" %>
+    </div>
+
+    <%# コピー結果のメッセージ %>
+    <p data-clipboard-target="message"
+       role="status"
+       class="text-sm text-gray-600 mt-2"></p>
 
     <%# 共有URLに関する補足説明 %>
     <div class="flex items-start gap-2 text-sm text-gray-600 mt-3">
