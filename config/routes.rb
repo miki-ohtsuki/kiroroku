@@ -11,7 +11,10 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   root "static_pages#top"
-
+  # プライバシーポリシー
+  get "privacy_policy", to: "static_pages#privacy_policy"
+  # 利用規約
+  get "terms_of_service", to: "static_pages#terms_of_service"
   # 会員新規登録
   resources :users, only: [ :new, :create ]
   # 会員情報設定・編集
