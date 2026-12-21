@@ -23,11 +23,11 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
+  <body class="min-h-screen flex flex-col">
     <%# 共通ヘッダー %>
     <%= render "shared/header" %>
 
-    <main>
+    <main class="flex-1">
       <%# 共通フラッシュメッセージ %>
       <%= render "shared/flash_message" %>
 
