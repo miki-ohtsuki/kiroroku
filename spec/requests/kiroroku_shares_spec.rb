@@ -28,12 +28,24 @@ RSpec.describe "KirorokuShares", type: :request do
       expect(response.body).to include("会員情報設定")
     end
 
-    it "共有URLとプレビューの表示領域が表示される" do
+    it "岐路録が公開の場合は共有URLとプレビューの表示領域が表示される" do
+      user.kiroroku.update!(publication_status: :published)
+
       get kiroroku_share_path
 
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("共有URL")
       expect(response.body).to include("プレビュー")
+    end
+
+    it "岐路録の初期状態は非公開でプレビューが表示されない" do
+      expect(user.kiroroku).to be_unpublished
+
+      get kiroroku_share_path
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("共有URL")
+      expect(response.body).not_to include("プレビュー")
     end
 
     it "岐路録が公開の場合は共有URLが表示される" do
@@ -45,6 +57,295 @@ RSpec.describe "KirorokuShares", type: :request do
       expect(response.body).to include(
         public_kiroroku_url(share_token: user.kiroroku.share_token)
       )
+    end
+
+    it "本人の公開状態の岐路カードのみプレビューに表示される" do
+      user.kiroroku.update!(publication_status: :published)
+
+      create(:crossroad,
+        kiroroku: user.kiroroku,
+        choice_a: "本人の公開カード",
+        publication_status: :published)
+
+      create(:crossroad,
+        kiroroku: user.kiroroku,
+        choice_a: "本人の非公開カード",
+        publication_status: :unpublished)
+
+      other_user = create(:user)
+      other_user.kiroroku.update!(publication_status: :published)
+
+      create(:crossroad,
+        kiroroku: other_user.kiroroku,
+        choice_a: "他人の公開カード",
+        publication_status: :published)
+
+      get kiroroku_share_path
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("本人の公開カード")
+      expect(response.body).not_to include("本人の非公開カード")
+      expect(response.body).not_to include("他人の公開カード")
+    end
+
+    it "公開状態の岐路カードが西暦の昇順で表示される" do
+      user.kiroroku.update!(publication_status: :published)
+
+      create(:crossroad,
+        kiroroku: user.kiroroku,
+        year: 2026,
+        age: 36,
+        publication_status: :published)
+
+      create(:crossroad,
+        kiroroku: user.kiroroku,
+        year: 2005,
+        age: 15,
+        publication_status: :published)
+
+      create(:crossroad,
+        kiroroku: user.kiroroku,
+        year: 2015,
+        age: 25,
+        publication_status: :published)
+
+      get kiroroku_share_path
+
+      expect(response).to have_http_status(:ok)
+
+      html = Nokogiri::HTML(response.body)
+      years = html.css("h2").map { |heading| heading.text.strip }
+
+      expect(years.grep(/\A\d+年/)).to eq([
+        "2005年（15歳）",
+        "2015年（25歳）",
+        "2026年（36歳）"
+      ])
+    end
+
+    it "同じ西暦の公開岐路カードはIDの昇順で表示される" do
+      user.kiroroku.update!(publication_status: :published)
+
+      create(:crossroad,
+        kiroroku: user.kiroroku,
+        year: 2020,
+        choice_a: "最初に登録したカード",
+        publication_status: :published)
+
+      create(:crossroad,
+        kiroroku: user.kiroroku,
+        year: 2020,
+        choice_a: "次に登録したカード",
+        publication_status: :published)
+
+      get kiroroku_share_path
+
+      expect(response).to have_http_status(:ok)
+
+      first_position = response.body.index("最初に登録したカード")
+      second_position = response.body.index("次に登録したカード")
+
+      expect(first_position).not_to be_nil
+      expect(second_position).not_to be_nil
+      expect(first_position).to be < second_position
+    end
+
+    it "プレビューに本人のプロフィール・タイトル・説明文が表示される" do
+      user.kiroroku.update!(
+        publication_status: :published,
+        title: "私の人生の岐路録",
+        description: "人生の選択を記録しています。"
+      )
+
+      get kiroroku_share_path
+
+      expect(response).to have_http_status(:ok)
+
+      html = Nokogiri::HTML(response.body)
+      preview = html.css("section").find do |section|
+        section.at_css("h2")&.text&.strip == "プレビュー"
+      end
+
+      expect(preview).to be_present
+      expect(preview.text).to include(user.name)
+      expect(preview.text).to include("プロフィール画像（準備中）")
+      expect(preview.text).to include("私の人生の岐路録")
+      expect(preview.text).to include("人生の選択を記録しています。")
+    end
+
+    it "プレビューに選択肢A・Bと選んだ道の赤い楕円が表示される" do
+      user.kiroroku.update!(publication_status: :published)
+
+      create(:crossroad,
+        kiroroku: user.kiroroku,
+        choice_a: "今の仕事を続ける",
+        choice_b: "エンジニアを目指す",
+        selected_choice: :b,
+        publication_status: :published)
+
+      get kiroroku_share_path
+
+      expect(response).to have_http_status(:ok)
+
+      html = Nokogiri::HTML(response.body)
+      ellipse = html.at_css('svg path[stroke="#ff321c"]')
+
+      expect(response.body).to include("今の仕事を続ける")
+      expect(response.body).to include("エンジニアを目指す")
+      expect(ellipse).to be_present
+      expect(ellipse.parent.parent.text.strip).to eq("エンジニアを目指す")
+      expect(html.css('svg path[stroke="#ff321c"]').size).to eq(1)
+    end
+
+    it "公開カードが0枚の場合はプレビューに案内が表示される" do
+      user.kiroroku.update!(publication_status: :published)
+
+      create(:crossroad,
+        kiroroku: user.kiroroku,
+        choice_a: "非公開の岐路カード",
+        publication_status: :unpublished)
+
+      get kiroroku_share_path
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("プレビュー")
+      expect(response.body).to include("公開されている岐路カードはありません。")
+      expect(response.body).not_to include("非公開の岐路カード")
+      expect(response.body).not_to include("詳細を見る")
+    end
+
+    it "プレビュー内の詳細ボタンが無効で詳細画面へのリンクが存在しない" do
+      user.kiroroku.update!(publication_status: :published)
+
+      crossroad = create(:crossroad,
+        kiroroku: user.kiroroku,
+        publication_status: :published)
+
+      get kiroroku_share_path
+
+      expect(response).to have_http_status(:ok)
+
+      html = Nokogiri::HTML(response.body)
+      button = html.css("button").find do |element|
+        element.text.strip == "詳細を見る ＞"
+      end
+
+      expect(button).to be_present
+      expect(button.key?("disabled")).to be true
+
+      detail_path = public_crossroad_path(
+        share_token: user.kiroroku.share_token,
+        id: crossroad.id
+      )
+
+      expect(html.at_css("a[href='#{detail_path}']")).to be_nil
+    end
+
+    it "公開カードが存在しても岐路録全体が非公開の場合はプレビューが表示されない" do
+      user.kiroroku.update!(
+        publication_status: :unpublished,
+        title: "非公開の岐路録タイトル",
+        description: "非公開の岐路録説明文"
+      )
+
+      create(:crossroad,
+        kiroroku: user.kiroroku,
+        choice_a: "海外留学に挑戦する",
+        publication_status: :published)
+
+      get kiroroku_share_path
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("共有URL")
+      expect(response.body).not_to include("プレビュー")
+      expect(response.body).not_to include("非公開の岐路録タイトル")
+      expect(response.body).not_to include("非公開の岐路録説明文")
+      expect(response.body).not_to include("海外留学に挑戦する")
+    end
+
+    it "岐路録全体の公開状態の切り替えに応じてプレビューの表示が変わる" do
+      user.kiroroku.update!(publication_status: :published)
+
+      create(:crossroad,
+        kiroroku: user.kiroroku,
+        choice_a: "人生の新しい選択",
+        publication_status: :published)
+
+      get kiroroku_share_path
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("プレビュー")
+      expect(response.body).to include("人生の新しい選択")
+
+      user.kiroroku.update!(publication_status: :unpublished)
+
+      get kiroroku_share_path
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).not_to include("プレビュー")
+      expect(response.body).not_to include("人生の新しい選択")
+
+      user.kiroroku.update!(publication_status: :published)
+
+      get kiroroku_share_path
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("プレビュー")
+      expect(response.body).to include("人生の新しい選択")
+    end
+
+    it "公開一覧ページとプレビューの表示内容が一致する" do
+      user.kiroroku.update!(
+        publication_status: :published,
+        title: "私の人生の岐路録",
+        description: "人生の選択を記録しています。"
+      )
+
+      create(:crossroad,
+        kiroroku: user.kiroroku,
+        year: 2020,
+        age: 30,
+        choice_a: "今の仕事を続ける",
+        choice_b: "新しい仕事に挑戦する",
+        selected_choice: :b,
+        publication_status: :published)
+
+      get kiroroku_share_path
+
+      expect(response).to have_http_status(:ok)
+
+      preview_html = Nokogiri::HTML(response.body)
+      preview = preview_html.css("section").find do |section|
+        section.at_css("h2")&.text&.strip == "プレビュー"
+      end
+
+      expect(preview).to be_present
+
+      get public_kiroroku_path(
+        share_token: user.kiroroku.share_token
+      )
+
+      expect(response).to have_http_status(:ok)
+
+      public_html = Nokogiri::HTML(response.body)
+
+      expected_texts = [
+        user.name,
+        "プロフィール画像（準備中）",
+        "私の人生の岐路録",
+        "人生の選択を記録しています。",
+        "2020年（30歳）",
+        "今の仕事を続ける",
+        "新しい仕事に挑戦する"
+      ]
+
+      expected_texts.each do |text|
+        expect(preview.text).to include(text)
+        expect(public_html.text).to include(text)
+      end
+
+      expect(preview.at_css('svg path[stroke="#ff321c"]')).to be_present
+      expect(public_html.at_css('svg path[stroke="#ff321c"]')).to be_present
     end
 
     it "岐路録が非公開の場合も共有URLが表示される" do
