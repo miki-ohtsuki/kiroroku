@@ -1,23 +1,33 @@
 <header class="sticky top-0 z-50 bg-white border-b px-8 py-4">
   <nav class="flex items-center justify-between">
-    <%= link_to "岐路録", root_path, class: "text-2xl font-bold" %>
+    <%= link_to root_path, class: "text-2xl font-bold text-gray-800" do %>
+      <ruby>岐路録<rt class="text-xs">きろろく</rt></ruby>
+    <% end %>
 
     <div class="flex items-center gap-6">
       <%# 管理画面ではログアウトボタンを表示する %>
       <% if content_for?(:management_header) && logged_in? %>
-        <%= button_to "ログアウト", logout_path, method: :delete %>
+        <%= button_to "ログアウト", logout_path, method: :delete,
+          class: "bg-white border border-[#65BDB4] rounded-lg px-5 py-2 hover:bg-[#E5F4F1]" %>
       <% else %>
         <%# 紹介・公開画面の共通リンク %>
-        <%= link_to "岐路録とは", root_path(anchor: "about") %>
-        <%= link_to "使い方", root_path(anchor: "how-to-use") %>
-        <%= link_to "岐路録カードサンプル", root_path(anchor: "samples") %>
+        <%= link_to "岐路録とは", root_path(anchor: "about"),
+          class: "bg-[#E5F4F1] rounded-lg px-4 py-2 hover:bg-[#BCE8E2]" %>
+        <%= link_to "使い方", root_path(anchor: "how-to-use"),
+          class: "bg-[#E5F4F1] rounded-lg px-4 py-2 hover:bg-[#BCE8E2]" %>
+        <%= link_to "岐路録カードサンプル", root_path(anchor: "samples"),
+          class: "bg-[#E5F4F1] rounded-lg px-4 py-2 hover:bg-[#BCE8E2]" %>
 
         <%# ログイン状態に応じて表示するリンクを切り替える %>
         <% if logged_in? %>
-          <%= link_to "マイページ", mypage_path %>
+          <%= link_to "マイページ", mypage_path,
+            class: "bg-white border border-[#65BDB4] rounded-lg px-5 py-2 hover:bg-[#E5F4F1]" %>
         <% else %>
-          <%= link_to "ログイン", login_path %>
-          <%= link_to "新規登録", new_user_path %>
+          <%= link_to "ログイン", login_path,
+            class: "bg-white border border-[#65BDB4] rounded-lg px-5 py-2 hover:bg-[#E5F4F1]" %>
+
+          <%= link_to "新規登録", new_user_path,
+            class: "bg-white border border-[#65BDB4] rounded-lg px-5 py-2 hover:bg-[#E5F4F1]" %>
         <% end %>
       <% end %>
     </div>
