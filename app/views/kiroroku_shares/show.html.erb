@@ -49,6 +49,29 @@
     </div>
   </section>
 
+  <%# QRコード共有領域（本リリースで実装予定） %>
+  <section class="border border-gray-200 rounded-lg p-6 mb-6">
+    <h2 class="text-lg font-bold mb-4">QRコードで共有（準備中）</h2>
+
+    <div class="flex items-center justify-between gap-6">
+      <div>
+        <p class="text-sm text-gray-600">
+          共有URLのQRコードを生成・ダウンロードできる機能は準備中です。
+        </p>
+
+        <button type="button" disabled
+                class="mt-4 bg-gray-300 text-white px-4 py-3 rounded-lg cursor-not-allowed">
+          QRコードをダウンロード
+        </button>
+      </div>
+
+      <div class="w-28 h-28 shrink-0 bg-gray-100 border border-gray-200 rounded-lg flex flex-col items-center justify-center text-sm text-gray-500">
+        <span>QRコード</span>
+        <span>準備中</span>
+      </div>
+    </div>
+  </section>
+
   <%# 岐路録全体が公開状態の場合のみプレビューを表示する %>
   <% if @kiroroku.published? %>
     <section class="border border-gray-200 rounded-lg p-6">
