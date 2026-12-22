@@ -8,7 +8,7 @@ class KirorokuSharesController < ApplicationController
 
     # 岐路録全体が公開状態の場合のみ、公開岐路カードを時系列順に取得する
     if @kiroroku.published?
-      @crossroads = @kiroroku.crossroads.published.order(year: :asc, id: :asc)
+      @crossroads = @kiroroku.crossroads.published.chronological
     end
   end
 end
