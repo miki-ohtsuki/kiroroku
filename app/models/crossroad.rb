@@ -8,6 +8,9 @@ class Crossroad < ApplicationRecord
   # 岐路カードの公開状態を管理する
   enum :publication_status, { unpublished: 0, published: 1 }, validate: true
 
+  # 岐路カードを時系列順に取得する
+  scope :chronological, -> { order(year: :asc, id: :asc) }
+
   # 西暦の入力値を検証する（1800年〜現在の西暦）
   validates :year, presence: true, numericality: {
     only_integer: true,

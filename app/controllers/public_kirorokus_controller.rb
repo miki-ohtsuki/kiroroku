@@ -6,7 +6,7 @@ class PublicKirorokusController < ApplicationController
 
   def show
     # 公開状態の岐路カードのみを時系列順に取得する
-    @crossroads = @kiroroku.crossroads.published.order(year: :asc, id: :asc)
+    @crossroads = @kiroroku.crossroads.published.chronological
   end
 
   def detail
