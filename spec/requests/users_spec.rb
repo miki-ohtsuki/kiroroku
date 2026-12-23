@@ -26,6 +26,26 @@ RSpec.describe "Users", type: :request do
 
       expect(response).to have_http_status(422)
     end
+
+    it "確認用パスワードが空欄の場合は会員登録できない" do
+      expect {
+        post users_path, params: {
+          user: attributes_for(:user, password_confirmation: "")
+        }
+      }.not_to change(User, :count)
+
+      expect(response).to have_http_status(422)
+    end
+
+    it "パスワードと確認欄が一致しない場合は会員登録できない" do
+      expect {
+        post users_path, params: {
+          user: attributes_for(:user, password_confirmation: "differentpassword")
+        }
+      }.not_to change(User, :count)
+
+      expect(response).to have_http_status(422)
+    end
   end
 
   describe "会員情報設定" do

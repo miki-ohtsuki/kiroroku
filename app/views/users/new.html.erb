@@ -6,7 +6,11 @@
     </h1>
 
     <%# 会員新規登録フォーム %>
-    <%= form_with model: @user, local: true, class: "space-y-6" do |f| %>
+    <%= form_with model: @user, local: true, class: "space-y-6",
+      data: {
+        controller: "confirmation-validation",
+        action: "submit->confirmation-validation#validate"
+      } do |f| %>
 
       <%# バリデーションエラーの表示 %>
       <%= render "shared/error_messages", object: @user %>
@@ -32,7 +36,11 @@
         <div class="relative w-full">
           <%= f.password_field :password,
             class: "w-full border border-gray-300 rounded-md p-3 pr-10",
-            data: { password_visibility_target: "input" } %>
+            data: {
+              password_visibility_target: "input",
+              confirmation_validation_target: "password",
+              action: "input->confirmation-validation#update"
+            } %>
 
           <%= render "shared/password_toggle" %>
         </div>
@@ -45,10 +53,21 @@
         <div class="relative w-full">
           <%= f.password_field :password_confirmation,
             class: "w-full border border-gray-300 rounded-md p-3 pr-10",
-            data: { password_visibility_target: "input" } %>
+            data: {
+              password_visibility_target: "input",
+              confirmation_validation_target: "confirmation",
+              action: "input->confirmation-validation#update"
+            },
+            aria: { describedby: "password-confirmation-error" } %>
 
           <%= render "shared/password_toggle" %>
         </div>
+
+        <%# 確認用パスワードのエラー表示 %>
+        <p id="password-confirmation-error"
+          data-confirmation-validation-target="error"
+          class="hidden text-red-600 text-sm mt-2"
+          aria-live="polite"></p>
       </div>
 
       <%# 登録ボタン %>
