@@ -1,10 +1,21 @@
 <%# 共通プロフィール情報 %>
-<div class="text-center mb-8">
-  <div class="w-24 h-24 mx-auto rounded-full bg-gray-200 flex items-center justify-center">
-    <span class="text-sm text-gray-500">プロフィール画像（準備中）</span>
+<div class="text-center mb-8 pb-6 border-b border-kiroroku-line">
+  <div class="w-24 h-24 mx-auto rounded-full bg-kiroroku-surface flex flex-col items-center justify-center">
+    <svg class="w-10 h-10 text-kiroroku-accent"
+      viewBox="0 0 48 48"
+      fill="currentColor"
+      aria-hidden="true">
+      <circle cx="24" cy="13" r="9" />
+      <path d="M5 40 C5 16 43 16 43 40 Z" />
+    </svg>
+
+    <span class="text-[10px] text-kiroroku-muted leading-tight mt-1">
+      プロフィール画像<br>
+      （準備中）
+    </span>
   </div>
 
-  <p class="font-bold mt-4">
+  <p class="font-medium text-kiroroku-ink mt-4">
     <%= user.name %>
   </p>
 </div>
