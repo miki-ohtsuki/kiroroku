@@ -1,13 +1,13 @@
-<div class="px-8 py-8">
+<div class="px-8 py-8 bg-kiroroku-content text-kiroroku-ink min-h-full">
   <%# 岐路録の基本情報 %>
   <div class="mb-8">
     <div class="flex flex-wrap items-center gap-4">
       <% if @kiroroku&.title.present? %>
-        <h1 class="text-3xl font-bold">
+        <h1 class="text-3xl font-medium">
           <%= @kiroroku.title %>
         </h1>
       <% else %>
-        <h1 class="text-3xl font-bold text-gray-400">
+        <h1 class="text-3xl font-medium text-gray-400">
           人生の岐路録
         </h1>
       <% end %>
@@ -25,9 +25,9 @@
     </div>
 
     <% if @kiroroku&.description.present? %>
-      <p class="mt-4 whitespace-pre-wrap"><%= @kiroroku.description %></p>
+      <p class="mt-4 font-light text-kiroroku-muted leading-relaxed whitespace-pre-wrap"><%= @kiroroku.description %></p>
     <% else %>
-      <p class="mt-4 text-gray-400">
+      <p class="mt-4 font-light text-gray-400">
         あなたの岐路録について、簡単な紹介文を書いてみましょう。
       </p>
     <% end %>
@@ -36,20 +36,20 @@
   <%# 岐路カード登録ボタン %>
   <div class="flex justify-end mb-6">
     <%= link_to "＋ 岐路カードを登録", new_crossroad_path,
-      class: "px-4 py-2 rounded-lg bg-orange-500 text-white hover:bg-orange-600" %>
+      class: "px-4 py-2 rounded-lg bg-kiroroku-primary text-white hover:opacity-90" %>
   </div>
 
   <%# 岐路カード一覧 %>
   <% if @crossroads.any? %>
-    <div class="space-y-6 border-l-2 border-gray-400 ml-3 pl-8">
+    <div class="space-y-6 border-l-2 border-kiroroku-line ml-3 pl-8">
       <% @crossroads.each do |crossroad| %>
-        <div class="relative flex items-center gap-6 border border-gray-300 rounded-lg p-6">
+        <div class="relative flex items-center gap-6 bg-white border border-kiroroku-line rounded-lg p-6">
         <%# タイムラインの丸 %>
         <div class="absolute -left-10 top-6 w-4 h-4 rounded-full border-2 border-red-400 bg-white"></div>
           <%# 岐路カードの内容 %>
           <div class="flex-1 min-w-0">
             <div class="flex flex-wrap items-center gap-3">
-              <h2 class="text-lg font-bold">
+              <h2 class="text-lg font-medium">
                 <%= crossroad.year %>年（<%= crossroad.age %>歳）
               </h2>
 
@@ -61,19 +61,19 @@
           </div>
 
           <%# 詳細ボタン・編集ボタン %>
-          <div class="flex flex-col gap-4 border-l border-gray-300 pl-6 shrink-0">
+          <div class="flex flex-col gap-4 border-l border-kiroroku-line pl-6 shrink-0">
             <%= link_to "詳細を見る ＞", crossroad_path(crossroad),
-              class: "w-36 px-4 py-3 border border-gray-300 rounded-lg bg-white text-gray-700 text-center hover:bg-gray-100" %>
+              class: "w-36 px-4 py-3 border border-kiroroku-accent rounded-lg bg-white text-kiroroku-primary text-center hover:bg-kiroroku-surface" %>
 
             <%= link_to "編集する", edit_crossroad_path(crossroad),
-              class: "w-36 px-4 py-3 rounded-lg bg-orange-500 text-white text-center hover:bg-orange-600" %>
+              class: "w-36 px-4 py-3 rounded-lg bg-kiroroku-primary text-white text-center hover:opacity-90" %>
           </div>
         </div>
       <% end %>
     </div>
   <% else %>
-    <div class="border-2 border-dashed border-gray-300 rounded-lg py-24 text-center">
-      <p class="text-gray-400">
+    <div class="border-2 border-dashed border-kiroroku-line rounded-lg py-24 text-center">
+      <p class="text-gray-400 font-light">
         まだ岐路カードがありません
       </p>
     </div>
