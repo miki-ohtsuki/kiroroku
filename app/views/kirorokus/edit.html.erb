@@ -1,6 +1,6 @@
-<div class="max-w-3xl mx-auto px-6 py-10">
+<div class="max-w-3xl mx-auto px-6 py-10 text-kiroroku-ink">
   <h1 class="text-2xl font-bold mb-2">岐路録全体設定</h1>
-  <p class="text-gray-500 mb-8">
+  <p class="text-kiroroku-muted mb-8">
     あなたの岐路録全体に関する設定を行います。
   </p>
 
@@ -9,30 +9,32 @@
     <%= render "shared/error_messages", object: @kiroroku %>
 
     <%# 公開設定 %>
-    <div class="bg-white border border-gray-200 rounded-lg p-6 mb-6">
+    <div class="bg-white border border-kiroroku-line rounded-lg p-6 mb-6">
       <fieldset>
         <legend class="text-lg font-bold mb-4">公開設定（岐路録全体）</legend>
 
         <div class="flex flex-wrap items-center gap-6">
           <label class="flex items-center gap-2">
-            <%= f.radio_button :publication_status, :published %>
+            <%= f.radio_button :publication_status, :published,
+              class: "accent-kiroroku-primary" %>
             公開する
           </label>
 
           <label class="flex items-center gap-2">
-            <%= f.radio_button :publication_status, :unpublished %>
+            <%= f.radio_button :publication_status, :unpublished,
+              class: "accent-kiroroku-primary" %>
             非公開にする
           </label>
         </div>
 
-        <p class="text-sm text-gray-500 mt-3">
+        <p class="text-sm text-kiroroku-muted mt-3">
           岐路録全体を公開しても、非公開に設定した岐路カードは公開されません。
         </p>
       </fieldset>
     </div>
 
     <%# 基本情報 %>
-    <div class="bg-white border border-gray-200 rounded-lg p-6 mb-6">
+    <div class="bg-white border border-kiroroku-line rounded-lg p-6 mb-6">
       <h2 class="text-lg font-bold mb-6">基本情報</h2>
 
       <%# タイトル %>
@@ -45,9 +47,9 @@
             character_count_target: "input",
             action: "input->character-count#update"
           },
-          class: "w-full border border-gray-300 rounded-lg px-4 py-2" %>
+          class: "w-full bg-white border border-kiroroku-line rounded-lg px-4 py-2" %>
 
-        <p class="text-sm text-gray-500 mt-2 text-right"
+        <p class="text-sm text-kiroroku-muted mt-2 text-right"
           data-character-count-target="count">
           0 / 30文字
         </p>
@@ -64,9 +66,9 @@
             character_count_target: "input",
             action: "input->character-count#update"
           },
-          class: "w-full border border-gray-300 rounded-lg px-4 py-2" %>
+          class: "w-full bg-white border border-kiroroku-line rounded-lg px-4 py-2" %>
 
-        <p class="text-sm text-gray-500 mt-2 text-right"
+        <p class="text-sm text-kiroroku-muted mt-2 text-right"
           data-character-count-target="count">
           0 / 100文字
         </p>
@@ -76,10 +78,10 @@
     <%# 保存・キャンセルボタン %>
     <div class="flex justify-end gap-4">
       <%= link_to "キャンセル", mypage_path,
-        class: "border border-gray-300 rounded-lg px-6 py-2" %>
+        class: "bg-white border border-kiroroku-accent text-kiroroku-primary rounded-lg px-6 py-2" %>
 
       <%= f.submit "保存する",
-        class: "bg-blue-600 text-white rounded-lg px-6 py-2 cursor-pointer" %>
+        class: "bg-kiroroku-primary text-white rounded-lg px-6 py-2 cursor-pointer" %>
     </div>
 
   <% end %>
