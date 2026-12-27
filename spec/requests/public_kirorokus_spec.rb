@@ -20,7 +20,7 @@ RSpec.describe "PublicKirorokus", type: :request do
 
       # 岐路録の所有者のプロフィール情報が表示される
       expect(response.body).to include(user.name)
-      expect(response.body).to include("プロフィール画像（準備中）")
+      expect(Nokogiri::HTML(response.body).text.gsub(/\s+/, "")).to include("プロフィール画像（準備中）")
 
       # 未ログイン時のヘッダーが表示される
       expect(response.body).to include("ログイン")
@@ -166,7 +166,7 @@ RSpec.describe "PublicKirorokus", type: :request do
       expect(response).to have_http_status(:ok)
 
       html = Nokogiri::HTML(response.body)
-      choices = html.css("div.rounded-full.bg-gray-100")
+      choices = html.css("div.relative.flex-1.rounded-full")
 
       expect(choices.size).to eq(2)
       expect(choices[0].text.strip).to eq(crossroad.choice_a)
@@ -196,7 +196,7 @@ RSpec.describe "PublicKirorokus", type: :request do
       expect(response).to have_http_status(:ok)
 
       html = Nokogiri::HTML(response.body)
-      choices = html.css("div.rounded-full.bg-gray-100")
+      choices = html.css("div.relative.flex-1.rounded-full")
 
       expect(choices.size).to eq(2)
       expect(choices[0].text.strip).to eq(crossroad.choice_a)
@@ -294,7 +294,7 @@ RSpec.describe "PublicKirorokus", type: :request do
       expect(response).to have_http_status(:ok)
       expect(response.body).to include(user.name)
       expect(response.body).not_to include(other_user.name)
-      expect(response.body).to include("プロフィール画像（準備中）")
+      expect(Nokogiri::HTML(response.body).text.gsub(/\s+/, "")).to include("プロフィール画像（準備中）")
 
       # ログイン済みユーザー向けのヘッダーが表示される
       html = Nokogiri::HTML(response.body)
@@ -727,7 +727,7 @@ RSpec.describe "PublicKirorokus", type: :request do
       # 検証：所有者の名前とプロフィール画像の案内が表示される
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("岐路録の所有者")
-      expect(response.body).to include("プロフィール画像（準備中）")
+      expect(Nokogiri::HTML(response.body).text.gsub(/\s+/, "")).to include("プロフィール画像（準備中）")
     end
 
     it "公開詳細ページで選択肢Aを選んだ場合はAだけが赤い楕円で囲まれる" do
@@ -753,7 +753,7 @@ RSpec.describe "PublicKirorokus", type: :request do
 
       # 検証：選択肢A・Bが正しく表示される
       html = Nokogiri::HTML(response.body)
-      choices = html.css("div.rounded-full.bg-gray-100")
+      choices = html.css("div.relative.flex-1.rounded-full")
 
       expect(choices.size).to eq(2)
       expect(choices[0].text.strip).to eq("今の仕事を続ける")
@@ -787,7 +787,7 @@ RSpec.describe "PublicKirorokus", type: :request do
 
       # 検証：選択肢A・Bが正しく表示される
       html = Nokogiri::HTML(response.body)
-      choices = html.css("div.rounded-full.bg-gray-100")
+      choices = html.css("div.relative.flex-1.rounded-full")
 
       expect(choices.size).to eq(2)
       expect(choices[0].text.strip).to eq("今の仕事を続ける")

@@ -168,7 +168,7 @@ RSpec.describe "KirorokuShares", type: :request do
 
       expect(preview).to be_present
       expect(preview.text).to include(user.name)
-      expect(preview.text).to include("プロフィール画像（準備中）")
+      expect(preview.text.gsub(/\s+/, "")).to include("プロフィール画像（準備中）")
       expect(preview.text).to include("私の人生の岐路録")
       expect(preview.text).to include("人生の選択を記録しています。")
     end
@@ -340,8 +340,8 @@ RSpec.describe "KirorokuShares", type: :request do
       ]
 
       expected_texts.each do |text|
-        expect(preview.text).to include(text)
-        expect(public_html.text).to include(text)
+        expect(preview.text.gsub(/\s+/, "")).to include(text.gsub(/\s+/, ""))
+        expect(public_html.text.gsub(/\s+/, "")).to include(text.gsub(/\s+/, ""))
       end
 
       expect(preview.at_css('svg path[stroke="#ff321c"]')).to be_present
