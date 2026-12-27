@@ -1,5 +1,22 @@
 @import "tailwindcss";
 
+/* 岐路録の共通デザイン設定 */
+@theme {
+  --color-kiroroku-background: #faf8f1;
+  --color-kiroroku-ink: #294b48;
+  --color-kiroroku-primary: #367b75;
+  --color-kiroroku-surface: #e1efeb;
+  --color-kiroroku-accent: #83b5ad;
+  --color-kiroroku-branch: #c8b89c;
+  --color-kiroroku-line: #cbded8;
+  --color-kiroroku-muted: #526e69;
+  --color-kiroroku-content: #fffdfa;
+
+  /* 共通書体 */
+  --font-sans: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+  --font-serif: "Hiragino Mincho ProN", "Noto Serif JP", "Yu Mincho", serif;
+}
+
 /* バリデーションエラー発生時のレイアウト崩れを防止 */
 .field_with_errors {
   display: contents;

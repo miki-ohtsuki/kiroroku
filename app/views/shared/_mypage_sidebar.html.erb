@@ -1,26 +1,30 @@
-<aside class="w-64 shrink-0 bg-[#FFFBF5] px-6 py-8">
+<aside class="w-64 shrink-0 bg-kiroroku-background border-r border-kiroroku-line px-6 py-8">
   <%# 共通プロフィール情報 %>
   <%= render "shared/profile", user: current_user %>
 
   <%# マイページメニュー %>
+  <p class="text-xs tracking-[0.2em] text-kiroroku-muted mb-6">
+    MY PAGE
+  </p>
+
   <nav class="flex flex-col gap-4">
     <%= link_to "岐路カード一覧", mypage_path,
-      class: "bg-white border border-[#65BDB4] rounded-lg px-3 py-3 text-center text-sm font-medium text-gray-700 hover:bg-[#E5F4F1]" %>
+      class: "rounded-lg px-3 py-3 text-sm font-light text-kiroroku-ink hover:bg-kiroroku-surface transition-colors duration-200" %>
 
     <%= link_to "岐路録全体設定", edit_kiroroku_path,
-      class: "bg-white border border-[#65BDB4] rounded-lg px-3 py-3 text-center text-sm font-medium text-gray-700 hover:bg-[#E5F4F1]" %>
+      class: "rounded-lg px-3 py-3 text-sm font-light text-kiroroku-ink hover:bg-kiroroku-surface transition-colors duration-200" %>
 
     <%= link_to "会員情報設定", edit_profile_path,
-      class: "bg-white border border-[#65BDB4] rounded-lg px-3 py-3 text-center text-sm font-medium text-gray-700 hover:bg-[#E5F4F1]" %>
+      class: "rounded-lg px-3 py-3 text-sm font-light text-kiroroku-ink hover:bg-kiroroku-surface transition-colors duration-200" %>
 
     <%= link_to "岐路録共有", kiroroku_share_path,
-      class: "bg-white border border-[#65BDB4] rounded-lg px-3 py-3 text-center text-sm font-medium text-gray-700 hover:bg-[#E5F4F1]" %>
+      class: "rounded-lg px-3 py-3 text-sm font-light text-kiroroku-ink hover:bg-kiroroku-surface transition-colors duration-200" %>
 
-    <span class="bg-gray-100 border border-gray-300 rounded-lg px-3 py-3 text-center text-sm text-gray-400">
+    <span class="border-t border-kiroroku-line px-3 pt-6 pb-3 text-xs font-light text-gray-400">
       タグ検索（準備中）
     </span>
 
-    <span class="bg-gray-100 border border-gray-300 rounded-lg px-3 py-3 text-center text-sm text-gray-400">
+    <span class="px-3 py-3 text-xs font-light text-gray-400">
       ブックマーク一覧（準備中）
     </span>
   </nav>

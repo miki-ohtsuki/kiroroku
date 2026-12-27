@@ -1,72 +1,211 @@
-<div class="flex-1 bg-[#FFFBF5]">
-  <div class="text-center py-16 px-8">
-    <h1 class="text-5xl font-bold text-gray-800">
-      <ruby>岐路録<rt class="text-base">きろろく</rt></ruby>
-    </h1>
+<div class="flex-1 bg-kiroroku-background text-kiroroku-ink">
 
-    <p class="text-2xl font-bold text-gray-800 mt-8">
-      選んだ道も、選ばなかった道も。
-    </p>
+  <%# メインビジュアル %>
+  <section class="max-w-6xl mx-auto px-8 lg:px-24 pt-20 pb-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 items-center gap-4">
 
-    <p class="text-gray-600 mt-4">
-      人生の選択を記録する自己紹介アプリ
-    </p>
-  </div>
+      <%# キャッチコピー %>
+      <div>
+        <p class="text-sm tracking-[0.3em] text-kiroroku-primary">
+          KIROROKU
+        </p>
 
-  <section id="about" class="bg-[#E5F4F1] py-12 px-8 mx-8 rounded-2xl scroll-mt-24">
-    <h2 class="text-2xl font-bold text-center">岐路録とは？</h2>
-    <p class="text-center mt-6">
-      人生の岐路でどんな選択肢があり、なぜその道を選んだのか。
-    </p>
-    <p class="text-center mt-4">
-      一つひとつの選択を記録し、振り返ることで、自分の歩みや価値観を伝えることができるサービスです。
+        <h1 class="font-serif text-4xl lg:text-5xl font-normal leading-relaxed mt-8">
+          選んだ道も、<br>
+          選ばなかった道も。
+        </h1>
+
+        <p class="text-base leading-relaxed mt-8">
+          その選択が、今のあなたをつくっている。
+        </p>
+
+        <p class="text-sm text-kiroroku-muted mt-3">
+          人生の岐路を記録する自己紹介アプリ
+        </p>
+
+        <%= link_to "岐路録をはじめる　→",
+          logged_in? ? mypage_path : new_user_path,
+          class: "inline-block bg-kiroroku-primary text-white rounded-md px-8 py-4 mt-8 hover:opacity-90" %>
+      </div>
+
+      <%# 人生の岐路を表現する分岐線 %>
+      <div class="flex items-center justify-center md:justify-start">
+        <svg
+          class="w-full max-w-md"
+          viewBox="0 0 400 360"
+          aria-hidden="true">
+
+          <%# 選んだ道 %>
+          <path
+            d="M40 320 C120 280 200 230 200 170 C200 110 260 65 350 30"
+            fill="none"
+            stroke="var(--color-kiroroku-accent)"
+            stroke-width="2.5"
+            stroke-linecap="round" />
+
+          <%# 選ばなかった道 %>
+          <path
+            d="M200 170 C250 135 300 165 380 110"
+            fill="none"
+            stroke="var(--color-kiroroku-branch)"
+            stroke-width="2"
+            stroke-dasharray="4 7"
+            stroke-linecap="round" />
+
+          <circle cx="40" cy="320" r="4"
+            fill="var(--color-kiroroku-accent)" />
+
+          <circle cx="200" cy="170" r="5"
+            fill="var(--color-kiroroku-background)"
+            stroke="var(--color-kiroroku-accent)"
+            stroke-width="2" />
+
+          <circle cx="350" cy="30" r="4"
+            fill="var(--color-kiroroku-accent)" />
+
+          <circle cx="380" cy="110" r="4"
+            fill="var(--color-kiroroku-branch)" />
+        </svg>
+      </div>
+    </div>
+
+    <p class="text-center text-xs tracking-[0.2em] text-kiroroku-muted mt-12">
+      SCROLL ↓
     </p>
   </section>
 
-  <section id="how-to-use" class="py-12 px-8 scroll-mt-24">
-    <h2 class="text-2xl font-bold text-center">
-      使い方
-    </h2>
+  <%# 岐路録とは %>
+  <section id="about" class="max-w-6xl mx-auto px-8 lg:px-24 scroll-mt-24">
+    <div class="border-y border-kiroroku-line py-14">
+      <p class="text-sm text-kiroroku-primary">
+        01 — ABOUT
+      </p>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
-      <div class="bg-white border border-[#BCE8E2] rounded-xl p-6 text-center">
-        <p>STEP 1</p>
-        <h3 class="text-xl font-bold mt-4">
-          岐路を登録する
-        </h3>
-        <p class="mt-4">
-          選んだ道と選ばなかった道を記録する。
-        </p>
-      </div>
+      <h2 class="font-serif text-3xl font-normal leading-relaxed mt-6">
+        人生を、選択から振り返る。
+      </h2>
 
-      <div class="bg-white border border-[#BCE8E2] rounded-xl p-6 text-center">
-        <p>STEP 2</p>
-        <h3 class="text-xl font-bold mt-4">
-          岐路録を作る
-        </h3>
-        <p class="mt-4">
-          人生の岐路を時系列で振り返る。
-        </p>
-      </div>
-
-      <div class="bg-white border border-[#BCE8E2] rounded-xl p-6 text-center">
-        <p>STEP 3</p>
-        <h3 class="text-xl font-bold mt-4">
-          岐路録を共有する
-        </h3>
-        <p class="mt-4">
-          公開URLを使って自分の経験や価値観を伝える。
-        </p>
+      <div class="text-base font-light text-kiroroku-muted leading-relaxed space-y-5 mt-8">
+        <p>あのとき、どんな選択肢があったのか。</p>
+        <p>なぜ、その道を選んだのか。</p>
+        <p>一つひとつの選択から、あなたの歩みや価値観を伝える。それが岐路録です。</p>
       </div>
     </div>
   </section>
 
-  <section id="samples" class="py-12 px-8 scroll-mt-24">
-    <h2 class="text-2xl font-bold text-center">
+  <%# 使い方 %>
+  <section id="how-to-use" class="max-w-6xl mx-auto px-8 lg:px-24 scroll-mt-24">
+    <div class="pt-12">
+      <p class="text-sm text-kiroroku-primary">
+        02 — HOW TO USE
+      </p>
+
+      <h2 class="text-2xl font-medium mt-6">
+        3つのステップで、あなたの物語を。
+      </h2>
+
+      <div class="mt-4">
+
+        <%# STEP 01 %>
+        <div class="flex items-center gap-6 py-8 border-b border-kiroroku-line">
+          <span class="text-3xl font-medium text-kiroroku-accent">
+            01
+          </span>
+
+          <div class="w-14 h-14 shrink-0 rounded-full bg-kiroroku-surface flex items-center justify-center">
+            <svg class="w-7 h-7 text-kiroroku-primary"
+              viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round"
+              aria-hidden="true">
+              <circle cx="6" cy="5" r="2.5" />
+              <circle cx="18" cy="6" r="2.5" />
+              <circle cx="6" cy="19" r="2.5" />
+              <path d="M6 7.5v9M18 8.5c0 5-7 5-12 7" />
+            </svg>
+          </div>
+
+          <div>
+            <h3 class="text-xl font-medium">
+              岐路を記録する
+            </h3>
+            <p class="font-light text-kiroroku-muted mt-2">
+              選んだ道と選ばなかった道を記録。
+            </p>
+          </div>
+        </div>
+
+        <%# STEP 02 %>
+        <div class="flex items-center gap-6 py-8 border-b border-kiroroku-line">
+          <span class="text-3xl font-medium text-kiroroku-accent">
+            02
+          </span>
+
+          <div class="w-14 h-14 shrink-0 rounded-full bg-kiroroku-surface flex items-center justify-center">
+            <svg class="w-7 h-7 text-kiroroku-primary"
+              viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round"
+              aria-hidden="true">
+              <path d="M12 6C9 3 5 3 2 5v15c3-2 7-2 10 0 3-2 7-2 10 0V5c-3-2-7-2-10 1Z" />
+              <path d="M12 6v14" />
+            </svg>
+          </div>
+
+          <div>
+            <h3 class="text-xl font-medium">
+              人生を振り返る
+            </h3>
+            <p class="font-light text-kiroroku-muted mt-2">
+              一つひとつの選択を時系列に。
+            </p>
+          </div>
+        </div>
+
+        <%# STEP 03 %>
+        <div class="flex items-center gap-6 py-8 border-b border-kiroroku-line">
+          <span class="text-3xl font-medium text-kiroroku-accent">
+            03
+          </span>
+
+          <div class="w-14 h-14 shrink-0 rounded-full bg-kiroroku-surface flex items-center justify-center">
+            <svg class="w-7 h-7 text-kiroroku-primary"
+              viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round"
+              aria-hidden="true">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4" />
+            </svg>
+          </div>
+
+          <div>
+            <h3 class="text-xl font-medium">
+              あなたを伝える
+            </h3>
+            <p class="font-light text-kiroroku-muted mt-2">
+              あなたの岐路録を共有。
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <%# 岐路録サンプル %>
+  <section id="samples" class="max-w-6xl mx-auto px-8 lg:px-24 py-12 scroll-mt-24">
+    <p class="text-sm text-kiroroku-primary">
+      03 — SAMPLE
+    </p>
+
+    <h2 class="text-2xl font-medium mt-6">
       岐路録サンプル
     </h2>
 
-    <p class="text-center mt-4">
+    <p class="font-light text-kiroroku-muted mt-4">
       人生の選択を記録した、4人の岐路録サンプルをご覧ください。
     </p>
 
@@ -106,26 +245,26 @@
     ] %>
 
     <div class="overflow-x-auto mt-8">
-      <div class="grid grid-cols-2 gap-6 min-w-[1100px]">
+      <div class="grid grid-cols-2 gap-6 min-w-[900px]">
         <% samples.each do |person| %>
-          <div class="bg-white border-2 border-[#65BDB4] rounded-xl p-4">
-            <h3 class="text-lg font-bold text-center mb-4">
+          <div class="bg-white border border-kiroroku-line rounded-lg p-5">
+            <h3 class="text-lg font-medium mb-4">
               <%= person[:name] %>の岐路録
             </h3>
 
             <div class="space-y-3">
               <% person[:crossroads].each do |year, age, choice_a, choice_b, selected| %>
-                <div class="flex items-center gap-2 border border-[#BCE8E2] rounded-lg p-3">
+                <div class="flex items-center gap-2 border-b border-kiroroku-line py-4">
 
                   <%# 西暦・年齢 %>
-                  <div class="w-12 shrink-0 text-center text-xs">
+                  <div class="w-12 shrink-0 text-center text-xs text-kiroroku-muted">
                     <p><%= year %>年</p>
                     <p><%= age %>歳</p>
                   </div>
 
                   <%# 選択肢と選んだ道の赤い楕円 %>
                   <% %i[a b].each do |choice| %>
-                    <div class="relative flex-1 min-w-0 px-2 py-3 text-center text-sm break-words">
+                    <div class="relative flex-1 min-w-0 bg-kiroroku-surface rounded-full px-2 py-3 text-center text-sm text-balance break-words">
                       <%= choice == :a ? choice_a : choice_b %>
 
                       <% if selected == choice %>
@@ -147,13 +286,13 @@
                     </div>
 
                     <% if choice == :a %>
-                      <span class="text-xs shrink-0">or</span>
+                      <span class="text-xs shrink-0 text-kiroroku-muted">or</span>
                     <% end %>
                   <% end %>
 
                   <%# サンプル用の詳細ボタン %>
                   <button type="button" disabled
-                    class="shrink-0 bg-[#E5F4F1] border border-[#BCE8E2] rounded-lg px-3 py-2 text-xs cursor-not-allowed">
+                    class="shrink-0 bg-white border border-kiroroku-accent rounded-md px-3 py-2 text-xs text-kiroroku-muted cursor-not-allowed">
                     詳細
                   </button>
                 </div>
@@ -164,8 +303,21 @@
       </div>
     </div>
 
-    <p class="text-center text-sm text-gray-600 mt-6">
+    <p class="text-center text-sm font-light text-kiroroku-muted mt-6">
       実際の岐路録では、各カードの「詳細」ボタンから、選んだ理由や当時の気持ちなどを確認できます。
     </p>
+  </section>
+
+  <%# 最下部の登録案内 %>
+  <section class="max-w-6xl mx-auto px-8 lg:px-24">
+    <div class="border-t border-kiroroku-line py-16 text-center">
+      <p class="font-serif text-base font-normal">
+        あなたを知る、ひとつのきっかけに。
+      </p>
+
+      <%= link_to "岐路録をはじめる　→",
+        logged_in? ? mypage_path : new_user_path,
+        class: "inline-block bg-kiroroku-primary text-white rounded-md px-8 py-4 mt-6 hover:opacity-90" %>
+    </div>
   </section>
 </div>

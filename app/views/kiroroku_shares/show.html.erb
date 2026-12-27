@@ -1,4 +1,4 @@
-<div class="px-8 py-8">
+<div class="px-8 py-8 text-kiroroku-ink">
   <%# 共有画面の見出し %>
   <h1 class="text-2xl font-bold mb-6">岐路録共有</h1>
 
@@ -15,7 +15,7 @@
   <% end %>
 
   <%# URL共有領域 %>
-  <section data-controller="clipboard" class="border border-gray-200 rounded-lg p-6 mb-6">
+  <section data-controller="clipboard" class="bg-white border border-kiroroku-line rounded-lg p-6 mb-6">
     <h2 class="text-lg font-bold mb-4">共有URL</h2>
 
     <%# 共有URLの表示・コピーボタン %>
@@ -24,22 +24,22 @@
           readonly: true,
           aria: { label: "共有URL" },
           data: { clipboard_target: "source" },
-          class: "w-full min-w-0 border border-gray-300 rounded-lg p-3 bg-gray-50 text-sm" %>
+          class: "w-full min-w-0 border border-kiroroku-line rounded-lg p-3 bg-gray-50 text-sm" %>
 
       <%= button_tag "コピー",
           type: "button",
           data: { action: "click->clipboard#copy" },
           disabled: @kiroroku.unpublished?,
-          class: "shrink-0 bg-blue-600 text-white px-4 py-3 rounded-lg hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed disabled:hover:bg-gray-300" %>
+          class: "shrink-0 bg-kiroroku-primary text-white px-4 py-3 rounded-lg hover:bg-kiroroku-primary/90 disabled:bg-gray-300 disabled:cursor-not-allowed disabled:hover:bg-gray-300" %>
     </div>
 
     <%# コピー結果のメッセージ %>
     <p data-clipboard-target="message"
-       role="status"
-       class="text-sm text-gray-600 mt-2"></p>
+      role="status"
+      class="text-sm text-kiroroku-muted mt-2"></p>
 
     <%# 共有URLに関する補足説明 %>
-    <div class="flex items-start gap-2 text-sm text-gray-600 mt-3">
+    <div class="flex items-start gap-2 text-sm text-kiroroku-muted mt-3">
       <span>※</span>
       <div class="space-y-1">
         <p>共有URLを知っている方は、公開設定された岐路カードを閲覧できます。</p>
@@ -50,12 +50,12 @@
   </section>
 
   <%# QRコード共有領域（本リリースで実装予定） %>
-  <section class="border border-gray-200 rounded-lg p-6 mb-6">
+  <section class="bg-white border border-kiroroku-line rounded-lg p-6 mb-6">
     <h2 class="text-lg font-bold mb-4">QRコードで共有（準備中）</h2>
 
     <div class="flex items-center justify-between gap-6">
       <div>
-        <p class="text-sm text-gray-600">
+        <p class="text-sm text-kiroroku-muted">
           共有URLのQRコードを生成・ダウンロードできる機能は準備中です。
         </p>
 
@@ -74,19 +74,19 @@
 
   <%# 岐路録全体が公開状態の場合のみプレビューを表示する %>
   <% if @kiroroku.published? %>
-    <section class="border border-gray-200 rounded-lg p-6">
+    <section class="bg-white border border-kiroroku-line rounded-lg p-6">
       <h2 class="text-lg font-bold mb-4">プレビュー</h2>
 
       <%# 横幅が狭い場合はプレビュー内を横スクロールできるようにする %>
       <div class="overflow-x-auto">
-        <div class="flex min-w-[1200px] border border-gray-200 rounded-lg">
+        <div class="flex min-w-[1200px] border border-kiroroku-line rounded-lg">
           <%# 岐路録の所有者のプロフィール情報 %>
-          <aside class="w-64 shrink-0 border-r px-6 py-8">
+          <aside class="w-64 shrink-0 bg-kiroroku-background border-r border-kiroroku-line px-6 py-8">
             <%= render "shared/profile", user: @kiroroku.user %>
           </aside>
 
           <%# 岐路録のタイトル・説明文・公開岐路カード一覧 %>
-          <div class="flex-1 min-w-0 px-8 py-8">
+          <div class="flex-1 min-w-0 bg-kiroroku-content px-8 py-8">
             <%= render "shared/kiroroku_heading", kiroroku: @kiroroku %>
 
             <%= render "shared/public_crossroads",

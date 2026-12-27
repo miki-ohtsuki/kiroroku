@@ -2,13 +2,13 @@
 <% if kiroroku.title.present? || kiroroku.description.present? %>
   <div class="mb-8">
     <% if kiroroku.title.present? %>
-      <h1 class="text-3xl font-bold">
+      <h1 class="text-3xl font-bold text-kiroroku-ink">
         <%= kiroroku.title %>
       </h1>
     <% end %>
 
     <% if kiroroku.description.present? %>
-      <p class="mt-4 whitespace-pre-wrap break-words"><%= kiroroku.description %></p>
+      <p class="mt-4 text-kiroroku-muted whitespace-pre-wrap break-words"><%= kiroroku.description %></p>
     <% end %>
   </div>
 <% end %>

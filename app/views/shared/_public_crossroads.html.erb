@@ -1,14 +1,14 @@
 <%# 公開岐路カード一覧 %>
 <% if crossroads.any? %>
-  <div class="space-y-6 border-l-2 border-gray-400 ml-3 pl-8">
+  <div class="space-y-6 border-l-2 border-kiroroku-line ml-3 pl-8">
     <% crossroads.each do |crossroad| %>
-      <div class="relative flex items-center gap-6 border border-gray-300 rounded-lg p-6">
+      <div class="relative flex items-center gap-6 bg-white border border-kiroroku-line rounded-lg p-6">
         <%# タイムラインの丸 %>
         <div class="absolute -left-10 top-6 w-4 h-4 rounded-full border-2 border-red-400 bg-white"></div>
 
         <%# 岐路カードの内容 %>
         <div class="flex-1 min-w-0">
-          <h2 class="text-lg font-bold">
+          <h2 class="text-lg font-bold text-kiroroku-ink">
             <%= crossroad.year %>年（<%= crossroad.age %>歳）
           </h2>
 
@@ -16,7 +16,7 @@
         </div>
 
         <%# プレビューでは詳細画面への遷移を無効にする %>
-        <div class="border-l border-gray-300 pl-6 shrink-0">
+        <div class="border-l border-kiroroku-line pl-6 shrink-0">
           <% if preview %>
             <button type="button" disabled
               class="w-36 px-4 py-3 border border-gray-300 rounded-lg bg-gray-100 text-gray-400 cursor-not-allowed">
@@ -25,7 +25,7 @@
           <% else %>
             <%= link_to "詳細を見る ＞",
               public_crossroad_path(share_token: kiroroku.share_token, id: crossroad.id),
-              class: "block w-36 px-4 py-3 border border-gray-300 rounded-lg text-center hover:bg-gray-100" %>
+              class: "block w-36 px-4 py-3 border border-kiroroku-accent rounded-lg bg-white text-kiroroku-primary text-center hover:bg-kiroroku-surface" %>
           <% end %>
         </div>
       </div>
@@ -33,7 +33,7 @@
   </div>
 <% else %>
   <%# 公開岐路カードが0枚の場合 %>
-  <div class="border-2 border-dashed border-gray-300 rounded-lg py-24 text-center">
+  <div class="border-2 border-dashed border-kiroroku-line rounded-lg py-24 text-center">
     <p class="text-gray-400">
       公開されている岐路カードはありません。
     </p>

@@ -1,6 +1,6 @@
 <div class="flex items-center gap-6 mt-6">
   <% %i[a b].each do |choice| %>
-    <div class="relative flex-1 rounded-full bg-gray-100 px-6 py-4 text-center break-words min-w-0">
+    <div class="relative flex-1 rounded-full bg-kiroroku-surface px-6 py-4 text-center text-kiroroku-ink break-words min-w-0">
       <%= choice == :a ? crossroad.choice_a : crossroad.choice_b %>
 
       <% if crossroad.selected_choice == choice.to_s %>
@@ -22,7 +22,7 @@
     </div>
 
     <% if choice == :a %>
-      <span class="text-xl">or</span>
+      <span class="text-xl text-kiroroku-muted">or</span>
     <% end %>
   <% end %>
 </div>
