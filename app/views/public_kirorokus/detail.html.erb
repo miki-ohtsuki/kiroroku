@@ -1,4 +1,4 @@
-<div class="px-8 py-8">
+<div class="px-8 py-8 text-kiroroku-ink">
   <%# 岐路カード詳細画面の見出し・一覧へ戻る導線 %>
   <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
     <h1 class="text-3xl font-bold">
@@ -7,12 +7,12 @@
 
     <%= link_to "＜ 一覧に戻る",
       public_kiroroku_path(share_token: @kiroroku.share_token),
-      class: "px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-100" %>
+      class: "px-4 py-3 bg-white border border-kiroroku-accent text-kiroroku-primary rounded-lg hover:bg-kiroroku-surface" %>
   </div>
 
   <%# 岐路カード %>
-  <div class="border-l-2 border-gray-400 ml-3 pl-8">
-    <div class="relative border border-gray-300 rounded-lg p-6">
+  <div class="border-l-2 border-kiroroku-line ml-3 pl-8">
+    <div class="relative bg-white border border-kiroroku-line rounded-lg p-6">
       <%# タイムラインの丸 %>
       <div class="absolute -left-10 top-6 w-4 h-4 rounded-full border-2 border-red-400 bg-white"></div>
 
@@ -26,7 +26,7 @@
     </div>
 
     <%# 岐路カードの詳細文章 %>
-    <div class="mt-6 border border-gray-300 rounded-lg p-6">
+    <div class="mt-6 bg-white border border-kiroroku-line rounded-lg p-6">
       <h2 class="text-lg font-bold">詳細</h2>
 
       <%= render "crossroads/detail_text", crossroad: @crossroad %>
