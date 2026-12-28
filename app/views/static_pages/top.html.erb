@@ -1,7 +1,7 @@
 <div class="flex-1 bg-kiroroku-background text-kiroroku-ink">
 
   <%# メインビジュアル %>
-  <section class="max-w-6xl mx-auto px-8 lg:px-24 pt-20 pb-12">
+  <section class="max-w-6xl mx-auto px-4 md:px-8 lg:px-24 pt-20 pb-12">
     <div class="grid grid-cols-1 md:grid-cols-2 items-center gap-4">
 
       <%# キャッチコピー %>
@@ -10,7 +10,7 @@
           KIROROKU
         </p>
 
-        <h1 class="font-serif text-4xl lg:text-5xl font-normal leading-relaxed mt-8">
+        <h1 class="font-serif text-3xl md:text-4xl lg:text-5xl font-normal leading-relaxed mt-8">
           選んだ道も、<br>
           選ばなかった道も。
         </h1>
@@ -75,13 +75,13 @@
   </section>
 
   <%# 岐路録とは %>
-  <section id="about" class="max-w-6xl mx-auto px-8 lg:px-24 scroll-mt-24">
+  <section id="about" class="max-w-6xl mx-auto px-4 md:px-8 lg:px-24 scroll-mt-24">
     <div class="border-y border-kiroroku-line py-14">
       <p class="text-sm text-kiroroku-primary">
         01 — ABOUT
       </p>
 
-      <h2 class="font-serif text-3xl font-normal leading-relaxed mt-6">
+      <h2 class="font-serif text-2xl md:text-3xl font-normal leading-relaxed mt-6">
         人生を、選択から振り返る。
       </h2>
 
@@ -94,20 +94,20 @@
   </section>
 
   <%# 使い方 %>
-  <section id="how-to-use" class="max-w-6xl mx-auto px-8 lg:px-24 scroll-mt-24">
+  <section id="how-to-use" class="max-w-6xl mx-auto px-4 md:px-8 lg:px-24 scroll-mt-24">
     <div class="pt-12">
       <p class="text-sm text-kiroroku-primary">
         02 — HOW TO USE
       </p>
 
-      <h2 class="text-2xl font-medium mt-6">
+      <h2 class="text-xl md:text-2xl font-medium mt-6 text-balance leading-relaxed">
         3つのステップで、あなたの物語を。
       </h2>
 
       <div class="mt-4">
 
         <%# STEP 01 %>
-        <div class="flex items-center gap-6 py-8 border-b border-kiroroku-line">
+        <div class="flex items-center gap-3 md:gap-6 py-8 border-b border-kiroroku-line">
           <span class="text-3xl font-medium text-kiroroku-accent">
             01
           </span>
@@ -136,7 +136,7 @@
         </div>
 
         <%# STEP 02 %>
-        <div class="flex items-center gap-6 py-8 border-b border-kiroroku-line">
+        <div class="flex items-center gap-3 md:gap-6 py-8 border-b border-kiroroku-line">
           <span class="text-3xl font-medium text-kiroroku-accent">
             02
           </span>
@@ -163,7 +163,7 @@
         </div>
 
         <%# STEP 03 %>
-        <div class="flex items-center gap-6 py-8 border-b border-kiroroku-line">
+        <div class="flex items-center gap-3 md:gap-6 py-8 border-b border-kiroroku-line">
           <span class="text-3xl font-medium text-kiroroku-accent">
             03
           </span>
@@ -196,7 +196,7 @@
   </section>
 
   <%# 岐路録サンプル %>
-  <section id="samples" class="max-w-6xl mx-auto px-8 lg:px-24 py-12 scroll-mt-24">
+  <section id="samples" class="max-w-6xl mx-auto px-4 md:px-8 lg:px-24 py-12 scroll-mt-24">
     <p class="text-sm text-kiroroku-primary">
       03 — SAMPLE
     </p>
@@ -244,8 +244,8 @@
       }
     ] %>
 
-    <div class="overflow-x-auto mt-8">
-      <div class="grid grid-cols-2 gap-6 min-w-[900px]">
+    <div class="mt-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <% samples.each do |person| %>
           <div class="bg-white border border-kiroroku-line rounded-lg p-5">
             <h3 class="text-lg font-medium mb-4">
@@ -254,17 +254,17 @@
 
             <div class="space-y-3">
               <% person[:crossroads].each do |year, age, choice_a, choice_b, selected| %>
-                <div class="flex items-center gap-2 border-b border-kiroroku-line py-4">
+                <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 lg:flex border-b border-kiroroku-line py-4">
 
                   <%# 西暦・年齢 %>
-                  <div class="w-12 shrink-0 text-center text-xs text-kiroroku-muted">
+                  <div class="col-span-2 flex gap-2 lg:block lg:w-12 shrink-0 lg:text-center text-xs text-kiroroku-muted">
                     <p><%= year %>年</p>
                     <p><%= age %>歳</p>
                   </div>
 
                   <%# 選択肢と選んだ道の赤い楕円 %>
                   <% %i[a b].each do |choice| %>
-                    <div class="relative flex-1 min-w-0 bg-kiroroku-surface rounded-full px-2 py-3 text-center text-sm text-balance break-words">
+                    <div class="<%= choice == :a ? 'col-start-1' : 'col-start-3' %> row-start-2 relative flex-1 min-w-0 bg-kiroroku-surface rounded-full px-2 py-3 text-center text-xs lg:text-sm text-balance break-words">
                       <%= choice == :a ? choice_a : choice_b %>
 
                       <% if selected == choice %>
@@ -286,13 +286,13 @@
                     </div>
 
                     <% if choice == :a %>
-                      <span class="text-xs shrink-0 text-kiroroku-muted">or</span>
+                      <span class="col-start-2 row-start-2 text-xs shrink-0 text-kiroroku-muted">or</span>
                     <% end %>
                   <% end %>
 
                   <%# サンプル用の詳細ボタン %>
                   <button type="button" disabled
-                    class="shrink-0 bg-white border border-kiroroku-accent rounded-md px-3 py-2 text-xs text-kiroroku-muted cursor-not-allowed">
+                    class="col-start-3 row-start-1 justify-self-end lg:static shrink-0 bg-white border border-kiroroku-accent rounded-md px-3 py-2 text-xs text-kiroroku-muted cursor-not-allowed">
                     詳細
                   </button>
                 </div>
@@ -309,7 +309,7 @@
   </section>
 
   <%# 最下部の登録案内 %>
-  <section class="max-w-6xl mx-auto px-8 lg:px-24">
+  <section class="max-w-6xl mx-auto px-4 md:px-8 lg:px-24">
     <div class="border-t border-kiroroku-line py-16 text-center">
       <p class="font-serif text-base font-normal">
         あなたを知る、ひとつのきっかけに。
