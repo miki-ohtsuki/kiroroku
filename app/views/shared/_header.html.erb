@@ -33,10 +33,7 @@
     </div>
     <%# スマートフォン・タブレット用メニュー %>
     <div class="lg:hidden text-sm text-kiroroku-ink">
-      <% if content_for?(:management_header) && logged_in? %>
-        <%= button_to "ログアウト", logout_path, method: :delete,
-          class: "bg-white border border-kiroroku-primary rounded-lg px-4 py-2 cursor-pointer hover:bg-kiroroku-surface" %>
-      <% else %>
+      <% unless content_for?(:management_header) && logged_in? %>
         <details>
           <summary class="list-none cursor-pointer border border-kiroroku-accent rounded-lg px-4 py-2" aria-label="メニュー">
             <svg class="w-6 h-6" viewBox="0 0 24 24"
