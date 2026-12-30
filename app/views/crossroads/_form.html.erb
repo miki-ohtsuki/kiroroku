@@ -15,18 +15,18 @@
 
 <%= form_with model: crossroad, class: "space-y-6" do |f| %>
   <%# 西暦 %>
-  <div class="flex items-center gap-4">
-    <%= f.label :year, "年（西暦）", class: "w-24" %>
+  <div class="flex items-center gap-2 lg:gap-4">
+    <%= f.label :year, "年（西暦）", class: "w-20 lg:w-24 shrink-0" %>
     <%= f.number_field :year, min: 1800, max: Date.current.year, step: 1, required: true,
-      class: "w-32 border bg-white border-kiroroku-line rounded-lg px-3 py-2" %>
+      class: "w-28 lg:w-32 min-w-0 border bg-white border-kiroroku-line rounded-lg px-3 py-2" %>
     <span>年</span>
   </div>
 
   <%# 年齢 %>
-  <div class="flex items-center gap-4">
-    <%= f.label :age, "年齢", class: "w-24" %>
+  <div class="flex items-center gap-2 lg:gap-4">
+    <%= f.label :age, "年齢", class: "w-20 lg:w-24 shrink-0" %>
     <%= f.number_field :age, min: 1, max: 150, step: 1, required: true,
-      class: "w-32 border bg-white border-kiroroku-line rounded-lg px-3 py-2" %>
+      class: "w-28 lg:w-32 min-w-0 border bg-white border-kiroroku-line rounded-lg px-3 py-2" %>
     <span>歳</span>
   </div>
 
@@ -38,16 +38,16 @@
 
     <div class="flex items-center gap-3">
       <%= f.label :choice_a, "A",
-        class: "w-8 py-1 text-center bg-kiroroku-surface rounded-lg" %>
+        class: "w-8 shrink-0 py-1 text-center bg-kiroroku-surface rounded-lg" %>
       <%= f.text_field :choice_a, required: true,
-        class: "w-96 border bg-white border-kiroroku-line rounded-lg px-3 py-2" %>
+        class: "flex-1 min-w-0 max-w-96 border bg-white border-kiroroku-line rounded-lg px-3 py-2" %>
     </div>
 
     <div class="flex items-center gap-3">
       <%= f.label :choice_b, "B",
-        class: "w-8 py-1 text-center bg-kiroroku-surface rounded-lg" %>
+        class: "w-8 shrink-0 py-1 text-center bg-kiroroku-surface rounded-lg" %>
       <%= f.text_field :choice_b, required: true,
-        class: "w-96 border bg-white border-kiroroku-line rounded-lg px-3 py-2" %>
+        class: "flex-1 min-w-0 max-w-96 border bg-white border-kiroroku-line rounded-lg px-3 py-2" %>
     </div>
   </div>
 
@@ -105,11 +105,11 @@
   </div>
 
   <%# キャンセル・保存ボタン %>
-  <div class="flex justify-end gap-4 max-w-lg pt-4">
+  <div class="flex justify-end gap-2 lg:gap-4 max-w-lg pt-4">
     <%= link_to "キャンセル", mypage_path,
-      class: "px-6 py-2 bg-white border border-kiroroku-accent text-kiroroku-primary rounded-lg hover:bg-kiroroku-surface" %>
+      class: "px-4 lg:px-6 py-2 bg-white border border-kiroroku-accent text-kiroroku-primary rounded-lg hover:bg-kiroroku-surface" %>
 
     <%= f.submit "保存する",
-      class: "px-6 py-2 bg-kiroroku-primary text-white rounded-lg hover:bg-kiroroku-primary/90 cursor-pointer" %>
+      class: "px-4 lg:px-6 py-2 bg-kiroroku-primary text-white rounded-lg hover:bg-kiroroku-primary/90 cursor-pointer" %>
   </div>
 <% end %>
