@@ -1,13 +1,13 @@
-<div class="px-8 py-8 text-kiroroku-ink min-h-full">
+<div class="px-4 py-6 md:px-6 lg:px-8 lg:py-8 text-kiroroku-ink min-h-full">
   <%# 岐路録の基本情報 %>
   <div class="mb-8">
     <div class="flex flex-wrap items-center gap-4">
       <% if @kiroroku&.title.present? %>
-        <h1 class="text-3xl font-medium">
+        <h1 class="text-2xl lg:text-3xl font-medium">
           <%= @kiroroku.title %>
         </h1>
       <% else %>
-        <h1 class="text-3xl font-medium text-gray-400">
+        <h1 class="text-2xl lg:text-3xl font-medium text-gray-400">
           人生の岐路録
         </h1>
       <% end %>
@@ -41,11 +41,11 @@
 
   <%# 岐路カード一覧 %>
   <% if @crossroads.any? %>
-    <div class="space-y-6 border-l-2 border-kiroroku-line ml-3 pl-8">
+    <div class="space-y-4 lg:space-y-6 border-l-2 border-kiroroku-line ml-2 lg:ml-3 pl-4 lg:pl-8">
       <% @crossroads.each do |crossroad| %>
-        <div class="relative flex items-center gap-6 bg-white border border-kiroroku-line rounded-lg p-6">
+        <div class="relative flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-6 bg-white border border-kiroroku-line rounded-lg p-3 lg:p-6">
         <%# タイムラインの丸 %>
-        <div class="absolute -left-10 top-6 w-4 h-4 rounded-full border-2 border-red-400 bg-white"></div>
+        <div class="absolute -left-6 lg:-left-10 top-6 w-4 h-4 rounded-full border-2 border-red-400 bg-white"></div>
           <%# 岐路カードの内容 %>
           <div class="flex-1 min-w-0">
             <div class="flex flex-wrap items-center gap-3">
@@ -61,12 +61,12 @@
           </div>
 
           <%# 詳細ボタン・編集ボタン %>
-          <div class="flex flex-col gap-4 border-l border-kiroroku-line pl-6 shrink-0">
+          <div class="flex flex-row lg:flex-col gap-2 lg:gap-4 border-t lg:border-t-0 lg:border-l border-kiroroku-line pt-3 lg:pt-0 lg:pl-6 shrink-0">
             <%= link_to "詳細を見る ＞", crossroad_path(crossroad),
-              class: "w-36 px-4 py-3 border border-kiroroku-accent rounded-lg bg-white text-kiroroku-primary text-center hover:bg-kiroroku-surface" %>
+              class: "flex-1 min-w-0 lg:flex-none lg:w-36 px-2 lg:px-4 py-3 text-xs lg:text-base border border-kiroroku-accent rounded-lg bg-white text-kiroroku-primary text-center hover:bg-kiroroku-surface" %>
 
             <%= link_to "編集する", edit_crossroad_path(crossroad),
-              class: "w-36 px-4 py-3 rounded-lg bg-kiroroku-primary text-white text-center hover:opacity-90" %>
+              class: "flex-1 min-w-0 lg:flex-none lg:w-36 px-2 lg:px-4 py-3 text-xs lg:text-base rounded-lg bg-kiroroku-primary text-white text-center hover:opacity-90" %>
           </div>
         </div>
       <% end %>
