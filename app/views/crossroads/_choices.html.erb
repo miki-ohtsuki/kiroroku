@@ -1,11 +1,11 @@
-<div class="flex items-center gap-6 mt-6">
+<div class="flex items-center gap-2 lg:gap-6 mt-4 lg:mt-6">
   <% %i[a b].each do |choice| %>
-    <div class="relative flex-1 rounded-full bg-kiroroku-surface px-6 py-4 text-center text-kiroroku-ink break-words min-w-0">
+    <div class="relative flex-1 rounded-full bg-kiroroku-surface px-4 lg:px-6 py-3 lg:py-4 text-xs lg:text-base text-center text-kiroroku-ink break-words min-w-0">
       <%= choice == :a ? crossroad.choice_a : crossroad.choice_b %>
 
       <% if crossroad.selected_choice == choice.to_s %>
         <svg
-          class="absolute inset-0 w-full h-full pointer-events-none overflow-visible"
+          class="absolute inset-0 w-full h-full scale-x-110 lg:scale-x-100 pointer-events-none overflow-visible"
           viewBox="8 34 344 74"
           preserveAspectRatio="none"
           aria-hidden="true">
@@ -22,7 +22,7 @@
     </div>
 
     <% if choice == :a %>
-      <span class="text-xl text-kiroroku-muted">or</span>
+      <span class="text-xs lg:text-xl shrink-0 text-kiroroku-muted">or</span>
     <% end %>
   <% end %>
 </div>

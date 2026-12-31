@@ -1,0 +1,90 @@
+<%# スマートフォン・タブレット用の管理メニュー %>
+<nav class="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-kiroroku-background border-t border-kiroroku-line pb-[env(safe-area-inset-bottom)]" aria-label="管理メニュー">
+  <div class="grid grid-cols-4 items-center text-kiroroku-primary">
+
+    <%# 岐路カード一覧 %>
+    <%= link_to mypage_path, class: "flex flex-col items-center gap-1 py-3 hover:bg-kiroroku-surface" do %>
+      <svg class="w-6 h-6" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="1.5"
+        stroke-linecap="round" aria-hidden="true">
+        <circle cx="4" cy="6" r="0.8" fill="currentColor" stroke="none" />
+        <circle cx="4" cy="12" r="0.8" fill="currentColor" stroke="none" />
+        <circle cx="4" cy="18" r="0.8" fill="currentColor" stroke="none" />
+        <path d="M9 6h11M9 12h11M9 18h11" />
+      </svg>
+      <span class="text-xs">一覧</span>
+    <% end %>
+
+    <%# 岐路カード新規登録 %>
+    <%= link_to new_crossroad_path, class: "flex flex-col items-center gap-1 py-3 hover:bg-kiroroku-surface" do %>
+      <svg class="w-6 h-6" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="1.5"
+        stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 8v8M8 12h8" />
+      </svg>
+      <span class="text-xs">登録</span>
+    <% end %>
+
+    <%# 岐路録共有 %>
+    <%= link_to kiroroku_share_path, class: "flex flex-col items-center gap-1 py-3 hover:bg-kiroroku-surface" do %>
+      <svg class="w-6 h-6" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="1.5"
+        stroke-linecap="round" aria-hidden="true">
+        <circle cx="18" cy="5" r="3" />
+        <circle cx="6" cy="12" r="3" />
+        <circle cx="18" cy="19" r="3" />
+        <path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4" />
+      </svg>
+      <span class="text-xs">共有</span>
+    <% end %>
+
+    <%# 折りたたみ式メニュー %>
+    <details class="group">
+      <summary class="list-none cursor-pointer flex flex-col items-center gap-1 py-3 hover:bg-kiroroku-surface">
+        <svg class="w-6 h-6 group-open:hidden" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg class="w-6 h-6 hidden group-open:block" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+        <span class="text-xs">メニュー</span>
+      </summary>
+
+      <div class="absolute bottom-full inset-x-0 max-h-[65dvh] overflow-y-auto bg-kiroroku-background border-t border-kiroroku-line p-6">
+
+        <%= render "shared/profile", user: current_user %>
+
+        <div class="flex flex-col gap-3 text-sm text-kiroroku-ink">
+          <%= link_to "岐路カード一覧", mypage_path,
+            class: "rounded-lg px-3 py-3 hover:bg-kiroroku-surface" %>
+
+          <%= link_to "岐路録全体設定", edit_kiroroku_path,
+            class: "rounded-lg px-3 py-3 hover:bg-kiroroku-surface" %>
+
+          <%= link_to "会員情報設定", edit_profile_path,
+            class: "rounded-lg px-3 py-3 hover:bg-kiroroku-surface" %>
+
+          <%= link_to "岐路録共有", kiroroku_share_path,
+            class: "rounded-lg px-3 py-3 hover:bg-kiroroku-surface" %>
+
+          <span class="border-t border-kiroroku-line px-3 pt-6 pb-3 text-xs text-gray-400">
+            タグ検索（準備中）
+          </span>
+
+          <span class="px-3 py-3 text-xs text-gray-400">
+            ブックマーク一覧（準備中）
+          </span>
+
+          <%= button_to "ログアウト", logout_path, method: :delete,
+            class: "w-full bg-white border border-kiroroku-primary rounded-lg px-4 py-3 cursor-pointer hover:bg-kiroroku-surface" %>
+        </div>
+      </div>
+    </details>
+
+  </div>
+</nav>

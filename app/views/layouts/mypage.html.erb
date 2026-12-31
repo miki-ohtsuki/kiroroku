@@ -11,6 +11,9 @@
       <%= yield %>
     </div>
   </div>
+
+  <%# スマートフォン・タブレット用の管理メニュー %>
+  <%= render "shared/mypage_mobile_nav" %>
 <% end %>
 
 <%= render template: "layouts/application" %>
